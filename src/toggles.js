@@ -58,6 +58,13 @@ const SslToggles = (() => {
 
     getTheme: () => state.theme,
 
+    // Applies a theme without saving it, so scrolling through the picker doesn't hit
+    // chrome.storage.sync's write quota on every key press.
+    previewTheme(name) {
+      state.theme = name;
+      loadTheme();
+    },
+
     setTheme(name) {
       state.theme = name;
       loadTheme();

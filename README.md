@@ -39,6 +39,9 @@ Your choices are saved and synced through your browser account, so they stay the
 
 - Added an extension icon.
 - Restyled the settings menu to match StudyStream's own popups.
+### 1.2.0
+
+- Added style picker with 10 build-in themes
 
 ## Feature requests
 

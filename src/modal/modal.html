@@ -18,11 +18,16 @@
           </button>
         </div>
         <mat-dialog-content _ngcontent-ng-c767779874 class="mat-mdc-dialog-content mdc-dialog__content"></mat-dialog-content>
-        <!-- Theme dropdown, removed when the config declares no themes. -->
-        <label class="ssl-theme">
-          <span>Theme</span>
-          <select><option value="">Default</option></select>
-        </label>
+        <!-- Theme picker, removed when the config declares no themes. A custom listbox instead of a
+             <select>, so the theme applies while arrowing through the open list. -->
+        <div class="ssl-theme">
+          <span id="ssl-theme-label">Theme</span>
+          <div class="ssl-picker">
+            <button type="button" class="ssl-picker-button" aria-haspopup="listbox" aria-expanded="false"
+                aria-labelledby="ssl-theme-label"></button>
+            <ul class="ssl-picker-list" role="listbox" tabindex="-1" aria-labelledby="ssl-theme-label" hidden></ul>
+          </div>
+        </div>
       </div>
     </div>
   </mat-dialog-container>
