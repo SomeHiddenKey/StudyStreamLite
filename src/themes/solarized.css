@@ -1,0 +1,94 @@
+/* Solarized Dark (ethanschoonover.com/solarized): deep teal base, blue to violet as the
+   accent gradient, green, red and orange for states.
+   body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
+   last) wins the tie. */
+body,
+body.dark-theme,
+body.light-theme {
+    --nav-bar: #00212b;
+    --default: #eee8d5;
+    --default-20: #c1c4ba;
+    --default-40: #94a09f;
+    --default-60: #657b83;
+    --default-80: #32535c;
+    --accent-blue: #268bd2;
+    --accent-blue-rgb: 38, 139, 210;
+    --accent-blue-20: #1e78b3;
+    --accent-blue-40: #176594;
+    --accent-blue-60: #0f5174;
+    --accent-blue-80: #083e55;
+    --accent-blue-90: #043546;
+    --accent-blurple: #6c71c4;
+    --accent-blurple-20: #5663a8;
+    --accent-blurple-40: #41558b;
+    --accent-blurple-60: #2b476f;
+    --accent-blurple-80: #163952;
+    --accent-blurple-90: #0b3244;
+    --accent-blurple-95: #052f3d;
+    --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
+    --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
+    --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
+    --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
+    --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
+    --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
+    --alt: #2a4f58;
+    --alt-20: #224851;
+    --alt-40: #19414a;
+    --alt-60: #113944;
+    --alt-80: #08323d;
+    --alt-90: #042f39;
+    --grayscale: #002b36;
+    --grayscale-dark: #00212b;
+    --grayscale-g1: #04313d;
+    --grayscale-g2: #073642;
+    --grayscale-g3: #0e4452;
+    --grayscale-g4: #165260;
+    --positive: #859900;
+    --positive-20: #6a830b;
+    --positive-40: #506d16;
+    --positive-60: #355720;
+    --positive-80: #1b412b;
+    --library-rgb: 203, 75, 22;
+    --library: rgb(var(--library-rgb));
+    --negative: #dc322f;
+    --negative-20: #b03130;
+    --negative-40: #842f32;
+    --negative-60: #582e33;
+    --negative-80: #2c2c35;
+    --negative-90: #162c35;
+    --fade: linear-gradient(180deg, rgba(0, 43, 54, 0) 0%, rgba(0, 43, 54, .5) 24.4%, rgba(0, 43, 54, .8) 51.49%, #002b36 100%);
+    --card-subtle: linear-gradient(180deg, #04313d 0%, #073642 58.12%);
+    --coloured: #04313d;
+    --overlay: #001920;
+    --button-1: rgba(var(--white), .08);
+    --button-2: rgba(var(--white), .12);
+    --inner-1: rgba(var(--white), .2);
+    --inner-2: rgba(var(--white), .5);
+    --container-1: rgba(var(--black), .15);
+    --container-2: rgba(var(--black), .24);
+    --widget-default: rgba(var(--helper-dark), .4);
+    --widget-default-fallback: rgba(var(--helper-dark), .65);
+    --widget-active: rgba(var(--helper-dark), .65);
+    --widget-active-fallback: rgba(var(--helper-dark), .85);
+    --widget-super-subtle: rgba(var(--helper-dark), .12);
+    --widget-subtle: rgba(var(--helper-dark), .25);
+    --widget-emboss: inset 1px 1px 2px rgba(var(--white), .35);
+    --elevation-s1: none;
+    --elevation-s2: none;
+    --elevation-s3: none;
+    --elevation-l1: none;
+    --elevation-l2: none;
+    --elevation-l3: none;
+    --elevation-sidebar: 4px 0 24px rgba(var(--black), .4);
+    --elevation-user-card: 0 3px 9px rgba(var(--black), .2);
+    --elevation-s1-bottom-only: none;
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(0, 43, 54, 0), .04%, #002b36 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(0, 43, 54, 0), .04%, #002b36 84%);
+    --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #b58900 102%);
+    --video-poster-background: #00212b;
+}
+
+ss-room-box {
+    background-color: var(--alt-60) !important;
+}

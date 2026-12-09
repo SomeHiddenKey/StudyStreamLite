@@ -1,0 +1,94 @@
+/* Catppuccin Mocha (catppuccin.com): soft dark base, pastel mauve to pink as the accent
+   gradient, pastel green, red and peach for states.
+   body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
+   last) wins the tie. */
+body,
+body.dark-theme,
+body.light-theme {
+    --nav-bar: #181825;
+    --default: #cdd6f4;
+    --default-20: #b3bbd7;
+    --default-40: #9aa0ba;
+    --default-60: #7f849c;
+    --default-80: #4e5165;
+    --accent-blue: #cba6f7;
+    --accent-blue-rgb: 203, 166, 247;
+    --accent-blue-20: #a88bcf;
+    --accent-blue-40: #8670a7;
+    --accent-blue-60: #63547e;
+    --accent-blue-80: #413956;
+    --accent-blue-90: #2f2c42;
+    --accent-blurple: #f5c2e7;
+    --accent-blurple-20: #caa1c2;
+    --accent-blurple-40: #9f809d;
+    --accent-blurple-60: #746078;
+    --accent-blurple-80: #493f53;
+    --accent-blurple-90: #332e40;
+    --accent-blurple-95: #292637;
+    --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
+    --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
+    --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
+    --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
+    --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
+    --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
+    --alt: #45475a;
+    --alt-20: #3d3f51;
+    --alt-40: #353748;
+    --alt-60: #2e2e40;
+    --alt-80: #262637;
+    --alt-90: #222232;
+    --grayscale: #1e1e2e;
+    --grayscale-dark: #181825;
+    --grayscale-g1: #242435;
+    --grayscale-g2: #313244;
+    --grayscale-g3: #3a3b4f;
+    --grayscale-g4: #45475a;
+    --positive: #a6e3a1;
+    --positive-20: #8bbc8a;
+    --positive-40: #709473;
+    --positive-60: #546d5c;
+    --positive-80: #394545;
+    --library-rgb: 250, 179, 135;
+    --library: rgb(var(--library-rgb));
+    --negative: #f38ba8;
+    --negative-20: #c87590;
+    --negative-40: #9e5f77;
+    --negative-60: #734a5f;
+    --negative-80: #493446;
+    --negative-90: #33293a;
+    --fade: linear-gradient(180deg, rgba(30, 30, 46, 0) 0%, rgba(30, 30, 46, .5) 24.4%, rgba(30, 30, 46, .8) 51.49%, #1e1e2e 100%);
+    --card-subtle: linear-gradient(180deg, #242435 0%, #313244 58.12%);
+    --coloured: #242435;
+    --overlay: #11111b;
+    --button-1: rgba(var(--white), .08);
+    --button-2: rgba(var(--white), .12);
+    --inner-1: rgba(var(--white), .2);
+    --inner-2: rgba(var(--white), .5);
+    --container-1: rgba(var(--black), .15);
+    --container-2: rgba(var(--black), .24);
+    --widget-default: rgba(var(--helper-dark), .4);
+    --widget-default-fallback: rgba(var(--helper-dark), .65);
+    --widget-active: rgba(var(--helper-dark), .65);
+    --widget-active-fallback: rgba(var(--helper-dark), .85);
+    --widget-super-subtle: rgba(var(--helper-dark), .12);
+    --widget-subtle: rgba(var(--helper-dark), .25);
+    --widget-emboss: inset 1px 1px 2px rgba(var(--white), .35);
+    --elevation-s1: none;
+    --elevation-s2: none;
+    --elevation-s3: none;
+    --elevation-l1: none;
+    --elevation-l2: none;
+    --elevation-l3: none;
+    --elevation-sidebar: 4px 0 24px rgba(var(--black), .4);
+    --elevation-user-card: 0 3px 9px rgba(var(--black), .2);
+    --elevation-s1-bottom-only: none;
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(30, 30, 46, 0), .04%, #1e1e2e 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(30, 30, 46, 0), .04%, #1e1e2e 84%);
+    --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #f9e2af 102%);
+    --video-poster-background: #181825;
+}
+
+ss-room-box {
+    background-color: var(--alt-60) !important;
+}
