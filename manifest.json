@@ -20,7 +20,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["src/modal/modal.html"],
+      "resources": ["src/modal/modal.html", "src/themes/*.css"],
       "matches": ["https://app.studystream.live/*"]
     }
   ]

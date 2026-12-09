@@ -28,6 +28,15 @@ const SslModal = (() => {
       content.append(section);
     }
 
+    const themeRow = tpl.content.querySelector('.ssl-theme');
+    if (SslToggles.themes.length) {
+      const select = themeRow.querySelector('select');
+      for (const name of SslToggles.themes) select.append(new Option(name, name));
+      select.addEventListener('change', () => SslToggles.setTheme(select.value));
+    } else {
+      themeRow.remove();
+    }
+
     modal.append(tpl.content);
     modal.querySelector('.close-modal').addEventListener('click', close);
     syncSwitches();
@@ -35,6 +44,8 @@ const SslModal = (() => {
 
   function syncSwitches() {
     for (const input of modal.querySelectorAll('input[data-id]')) input.checked = SslToggles.get(input.dataset.id);
+    const select = modal.querySelector('.ssl-theme select');
+    if (select) select.value = SslToggles.getTheme();
   }
 
   async function open() {
@@ -46,7 +57,9 @@ const SslModal = (() => {
     modal.remove();
   }
 
-  modal.addEventListener('change', (e) => SslToggles.set(e.target.dataset.id, e.target.checked));
+  modal.addEventListener('change', (e) => {
+    if (e.target.dataset.id) SslToggles.set(e.target.dataset.id, e.target.checked);
+  });
   modal.addEventListener('click', (e) => {
     if (e.target === modal) close();
   });

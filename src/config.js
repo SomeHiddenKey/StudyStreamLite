@@ -134,6 +134,10 @@ const SSL_CONFIG = {
     ]
   },
 
+  // Themes offered in the dialog's dropdown: file names (without .css) in src/themes/.
+  // Leave empty to hide the dropdown.
+  themes: ['darkcula'],
+
   // Where the settings button goes.
   button: {
     // Pages (pathname) on which the button appears. Use /.*/ for every page.

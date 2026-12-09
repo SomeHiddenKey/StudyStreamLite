@@ -46,9 +46,34 @@
   background: rgba(255, 255, 255, .05);
 }
 
+/* Theme dropdown, pinned below the scrolling toggles. */
+
+#ssl-modal .ssl-theme {
+  margin: 0 24px 20px;
+  padding: 12px 4px 4px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 0;
+  cursor: default;
+}
+
+#ssl-modal .ssl-theme:hover {
+  background: none;
+}
+
+#ssl-modal select {
+  min-width: 140px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 8px;
+  background: var(--grayscale-g2, #2e3141);
+  color: var(--default-20, #d1d2ef);
+  font: inherit;
+  cursor: pointer;
+}
+
 /* Switch */
 
-#ssl-modal input {
+#ssl-modal input[type="checkbox"] {
   appearance: none;
   position: relative;
   flex: none;

@@ -1,22 +1,38 @@
-// Toggle state: defaults from the config, persisted in chrome.storage.sync, applied as one <style>.
+// Toggle and theme state: defaults from the config, persisted in chrome.storage.sync, applied as one <style>.
 const SslToggles = (() => {
   const STORAGE_KEY = 'toggles';
   const all = Object.values(SSL_CONFIG.toggles).flat();
+  const themes = SSL_CONFIG.themes || [];
   const listeners = [];
 
-  let state = Object.fromEntries(all.map((t) => [t.id, !!t.default]));
+  // `theme` is the selected theme's name, '' for the site's default look.
+  let state = { ...Object.fromEntries(all.map((t) => [t.id, !!t.default])), theme: '' };
+  let themeCss = '';
 
   const style = document.createElement('style');
   style.id = 'ssl-style';
 
   function render() {
     const enabled = all.filter((t) => state[t.id]).map((t) => t.css);
-    style.textContent = [SSL_CONFIG.alwaysCss, ...enabled].join('\n');
+    style.textContent = [SSL_CONFIG.alwaysCss, themeCss, ...enabled].join('\n');
+  }
+
+  // Theme files ship with the extension (web_accessible_resources), so fetching them is local.
+  async function loadTheme() {
+    const name = state.theme;
+    const css = themes.includes(name)
+      ? await fetch(chrome.runtime.getURL(`src/themes/${name}.css`)).then((res) => res.text())
+      : '';
+    // Another theme may have been picked while this one was loading.
+    if (state.theme !== name) return;
+    themeCss = css;
+    render();
   }
 
   function apply(saved) {
     state = { ...state, ...saved };
     render();
+    loadTheme();
     for (const listener of listeners) listener();
   }
 
@@ -30,11 +46,21 @@ const SslToggles = (() => {
   });
 
   return {
+    themes,
+
     get: (id) => !!state[id],
 
     set(id, value) {
       state[id] = value;
       render();
+      chrome.storage.sync.set({ [STORAGE_KEY]: state });
+    },
+
+    getTheme: () => state.theme,
+
+    setTheme(name) {
+      state.theme = name;
+      loadTheme();
       chrome.storage.sync.set({ [STORAGE_KEY]: state });
     },
 
