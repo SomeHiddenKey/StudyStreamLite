@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "StudyStream Lite",
+  "version": "1.0.4",
+  "description": "Hide or restyle parts of app.studystream.live, with in-page toggles.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://app.studystream.live/*"],
+      "js": ["config.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

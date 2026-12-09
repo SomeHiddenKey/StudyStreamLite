@@ -1,0 +1,37 @@
+# StudyStream Lite
+
+A small browser extension for [app.studystream.live](https://app.studystream.live) that lets you hide or highlight parts of the page, such as the chat, status reactions, surveys or the Spotify tile, so you can keep the room as calm as you like.
+
+## Setup
+
+The extension isn't on the Chrome Web Store. You load it straight from this folder:
+
+1. Download or clone this repository.
+2. Open `chrome://extensions` (in Edge: `edge://extensions`).
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select this folder (the one with `manifest.json` in it).
+5. Open or reload [app.studystream.live](https://app.studystream.live).
+
+To update later, pull the latest changes and click the reload icon on the extension's card in `chrome://extensions`.
+
+## Usage
+
+Once the extension is loaded, an eye icon appears in StudyStream's top menu bar.
+
+![The StudyStream Lite button in the top menu](docs/button.png)
+
+Click it to open the StudyStream Lite menu. Every item is a switch: turn it on to hide or highlight that part of the page. Changes apply right away, no reload needed.
+
+![The StudyStream Lite menu with its toggles](docs/menu.png)
+
+Close the menu with the **×**, by clicking outside it, or with <kbd>Esc</kbd>.
+
+Your choices are saved and synced through your browser account, so they stay the same across tabs, reloads and devices where you're signed in.
+
+## Feature requests
+
+Missing something? DM me on study stream with your idea, or open a pull request if you'd like to add it yourself!
+
+## Disclaimer
+
+This is an unofficial side project with no guarantee of maintenance. It relies on how StudyStream's page is built, so a future StudyStream release can break some toggles or the button without warning.
