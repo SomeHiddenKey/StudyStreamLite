@@ -1,0 +1,34 @@
+<!--
+  Settings dialog, built from the site's own Material dialog markup so it matches its other popups.
+  The _ngcontent-* / _nghost-* attributes are copied from the site's "What's New" dialog so its
+  header and close-button styles apply. Their suffix can change when the site deploys a new version.
+-->
+<div class="ssl-pane">
+  <mat-dialog-container tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ssl-title"
+      class="mat-mdc-dialog-container mdc-dialog cdk-dialog-container mdc-dialog--open"
+      style="--mat-dialog-transition-duration: 150ms;">
+    <div class="mat-mdc-dialog-inner-container mdc-dialog__container">
+      <div class="mat-mdc-dialog-surface mdc-dialog__surface">
+        <div _ngcontent-ng-c767779874 class="mat-header">
+          <h2 _ngcontent-ng-c767779874 class="mat-mdc-dialog-title mdc-dialog__title" id="ssl-title">StudyStream Lite</h2>
+          <button _ngcontent-ng-c767779874 class="close-modal" type="button" aria-label="Close">
+            <ss-icon _ngcontent-ng-c767779874 _nghost-ng-c372366824 iconname="dismiss" color="default-20" style="font-size: 20px;">
+              <i _ngcontent-ng-c372366824 class="default-20 icon-ic_fluent_dismiss_20_filled"></i>
+            </ss-icon>
+          </button>
+        </div>
+        <mat-dialog-content _ngcontent-ng-c767779874 class="mat-mdc-dialog-content mdc-dialog__content"></mat-dialog-content>
+      </div>
+    </div>
+  </mat-dialog-container>
+</div>
+
+<!-- One per section in the config's `toggles`. -->
+<template class="ssl-section-template">
+  <div class="ssl-section"><h4></h4></div>
+</template>
+
+<!-- One per toggle. -->
+<template class="ssl-toggle-template">
+  <label><span></span><input type="checkbox"></label>
+</template>

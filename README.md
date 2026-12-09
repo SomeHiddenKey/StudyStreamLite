@@ -33,6 +33,13 @@ Close the menu with the **×**, by clicking outside it, or with <kbd>Esc</kbd>.
 
 Your choices are saved and synced through your browser account, so they stay the same across tabs, reloads and devices where you're signed in.
 
+## Changelog
+
+### 1.1.0
+
+- Added an extension icon.
+- Restyled the settings menu to match StudyStream's own popups.
+
 ## Feature requests
 
 Missing something? DM me on study stream with your idea, or open a pull request if you'd like to add it yourself!
