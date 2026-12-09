@@ -29,6 +29,10 @@ Click it to open the StudyStream Lite menu. Every item is a switch: turn it on t
 
 ![The StudyStream Lite menu with its toggles](docs/menu.png)
 
+Choose your favourite theme if you want to give things an extra touch of colour.
+
+![The StudyStream Lite menu with its toggles](docs/themes.png)
+
 Close the menu with the **×**, by clicking outside it, or with <kbd>Esc</kbd>.
 
 Your choices are saved and synced through your browser account, so they stay the same across tabs, reloads and devices where you're signed in.

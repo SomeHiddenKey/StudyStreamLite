@@ -152,7 +152,7 @@
 }
 
 #ssl-modal input:checked {
-  background: #4f7cff;
+  background: var(--accent-blue, #4f7cff);
 }
 
 #ssl-modal input:checked::after {
