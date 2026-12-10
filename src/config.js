@@ -67,7 +67,7 @@ const SSL_CONFIG = {
         id: 'hideStatusReactions',
         label: 'Hide status reactions',
         default: false,
-        css: `div.reactions { display: none !important; }`,
+        css: `.reaction-status-wrapper:not(:has(> .expanded)) > div.reactions { display: none !important; }`,
       },
       {
         id: 'hideStatus',
