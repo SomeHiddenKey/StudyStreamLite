@@ -48,10 +48,10 @@ body.light-theme {
     --alt-90: #2c2b2b;
     --grayscale: #282828;
     --grayscale-dark: #1d2021;
-    --grayscale-g1: #32302f;
-    --grayscale-g2: #3c3836;
-    --grayscale-g3: #504945;
-    --grayscale-g4: #665c54;
+    --grayscale-g1: #302f2e;
+    --grayscale-g2: #3e3937;
+    --grayscale-g3: #4b4441;
+    --grayscale-g4: #585049;
     --positive: #b8bb26;
     --positive-20: #9b9e26;
     --positive-40: #7e8027;
@@ -66,8 +66,8 @@ body.light-theme {
     --negative-80: #522f2a;
     --negative-90: #3d2b29;
     --fade: linear-gradient(180deg, rgba(40, 40, 40, 0) 0%, rgba(40, 40, 40, .5) 24.4%, rgba(40, 40, 40, .8) 51.49%, #282828 100%);
-    --card-subtle: linear-gradient(180deg, #32302f 0%, #3c3836 58.12%);
-    --coloured: #32302f;
+    --card-subtle: linear-gradient(180deg, #302f2e 0%, #3e3937 58.12%);
+    --coloured: #302f2e;
     --overlay: #161819;
     --button-1: rgba(var(--white), .08);
     --button-2: rgba(var(--white), .12);

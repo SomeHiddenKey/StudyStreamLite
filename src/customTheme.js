@@ -1,9 +1,14 @@
 // The "Custom" theme: a full theme built from a few base colours, the same way the files in
-// src/themes/ were generated. Each shade is the colour mixed a step further into the background.
+// src/themes/ were generated. Surfaces are steps between Base and Surface; every other shade is
+// its colour mixed a step further into Base. The page background is separate and can be a gradient.
 const SslCustomTheme = (() => {
   // The site's own dark theme, used until a custom theme is saved.
   const defaults = {
-    background: '#232630',
+    backgroundFrom: '#232630',
+    backgroundTo: '#232630',
+    backgroundAngle: 135,
+    base: '#232630',
+    surface: '#373a4e',
     text: '#fcfcff',
     accent: '#5a84fa',
     accent2: '#826ef9',
@@ -12,16 +17,30 @@ const SslCustomTheme = (() => {
     library: '#d98c3a',
   };
 
-  // Rows in the editor, in this order.
+  // Rows in the editor, in this order, under a heading per group.
   const fields = [
-    { key: 'background', label: 'Background' },
-    { key: 'text', label: 'Text' },
-    { key: 'accent', label: 'Accent' },
-    { key: 'accent2', label: 'Second accent' },
-    { key: 'positive', label: 'Positive' },
-    { key: 'negative', label: 'Negative' },
-    { key: 'library', label: 'Library' },
+    { group: 'Page background', key: 'backgroundFrom', label: 'From', type: 'colour' },
+    { group: 'Page background', key: 'backgroundTo', label: 'To', type: 'colour' },
+    { group: 'Page background', key: 'backgroundAngle', label: 'Angle', type: 'angle' },
+    { group: 'Theme', key: 'base', label: 'Base', type: 'colour' },
+    { group: 'Theme', key: 'surface', label: 'Surface', type: 'colour' },
+    { group: 'Theme', key: 'text', label: 'Text', type: 'colour' },
+    { group: 'Theme', key: 'accent', label: 'Accent', type: 'colour' },
+    { group: 'Theme', key: 'accent2', label: 'Second accent', type: 'colour' },
+    { group: 'Theme', key: 'positive', label: 'Positive', type: 'colour' },
+    { group: 'Theme', key: 'negative', label: 'Negative', type: 'colour' },
+    { group: 'Theme', key: 'library', label: 'Library', type: 'colour' },
   ];
+
+  // Fills in what a saved theme lacks. Themes saved before Base and Surface existed have a single
+  // `background` that drove all surfaces: it becomes Base, with the Surface it used to produce.
+  function withDefaults(saved) {
+    const { background, ...rest } = saved || {};
+    const legacy = background && !rest.base
+      ? { base: background, surface: mix(background, rest.text || defaults.text, .16) }
+      : {};
+    return { ...defaults, ...legacy, ...rest };
+  }
 
   // The site's dark-theme values, repeated like in the theme files so they also apply in light mode.
   const unchanged = [
@@ -58,11 +77,13 @@ const SslCustomTheme = (() => {
     return steps.map((step) => `--${name}-${step}: ${mix(color, background, step / 100)};`);
   }
 
-  function css({ background: bg, text, accent, accent2, positive, negative, library }) {
+  function css(colours) {
+    const { base: bg, surface, text, accent, accent2, positive, negative, library } = colours;
+    const { backgroundFrom, backgroundTo, backgroundAngle } = colours;
     const dark = mix(bg, '#000000', .25);
     const overlay = mix(bg, '#000000', .5);
-    const [g1, g2, g3, g4] = [.04, .08, .12, .16].map((amount) => mix(bg, text, amount));
-    const alt = mix(bg, text, .2);
+    const [g1, g2, g3, g4] = [.25, .5, .75, 1].map((amount) => mix(bg, surface, amount));
+    const alt = mix(surface, text, .05);
     const muted = mix(text, bg, .55);
     const fade = triplet(bg);
 
@@ -115,10 +136,15 @@ const SslCustomTheme = (() => {
       ...unchanged,
     ];
 
-    // Same selectors and room-box fix as the theme files.
+    // Same selectors and room-box fix as the theme files, plus the page background. Its
+    // :not(#ssl-none) matches every .body but counts as an id, so it outranks the site's own
+    // !important rules on .body.
     return `body,\nbody.dark-theme,\nbody.light-theme {\n${vars.map((v) => `    ${v}`).join('\n')}\n}\n\n`
+      + 'body:not(#ssl-none) {\n'
+      + `    background-color: ${backgroundFrom} !important;\n`
+      + `    background-image: linear-gradient(${backgroundAngle}deg, ${backgroundFrom}, ${backgroundTo}) !important;\n}\n\n`
       + 'ss-room-box {\n    background-color: var(--alt-60) !important;\n}\n';
   }
 
-  return { defaults, fields, css };
+  return { defaults, fields, withDefaults, css };
 })();

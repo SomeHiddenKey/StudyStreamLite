@@ -13,10 +13,14 @@ const SslModal = (() => {
     tpl.innerHTML = html;
     const sectionTpl = tpl.content.querySelector('.ssl-section-template');
     const toggleTpl = tpl.content.querySelector('.ssl-toggle-template');
-    const colourTpl = tpl.content.querySelector('.ssl-colour-template');
+    const fieldTpls = {
+      colour: tpl.content.querySelector('.ssl-colour-template'),
+      angle: tpl.content.querySelector('.ssl-angle-template'),
+      group: tpl.content.querySelector('.ssl-group-template'),
+    };
     sectionTpl.remove();
     toggleTpl.remove();
-    colourTpl.remove();
+    for (const fieldTpl of Object.values(fieldTpls)) fieldTpl.remove();
 
     const content = tpl.content.querySelector('mat-dialog-content');
     for (const [title, items] of Object.entries(SSL_CONFIG.toggles)) {
@@ -34,7 +38,7 @@ const SslModal = (() => {
     buildPicker(tpl.content.querySelector('.ssl-theme'));
     settingsPane = tpl.content.querySelector('.ssl-pane');
     editor = tpl.content.querySelector('.ssl-editor');
-    buildEditor(colourTpl);
+    buildEditor(fieldTpls);
 
     modal.append(tpl.content);
     modal.querySelector('.close-modal').addEventListener('click', close);
@@ -134,25 +138,42 @@ const SslModal = (() => {
   // goes back to the colours from before it opened, Reset to the site's own colours.
   let coloursBefore = null;
 
-  function buildEditor(colourTpl) {
+  // A field's value from its input, or null while it isn't a valid one yet.
+  function parseField(input) {
+    if (input.dataset.type === 'angle') {
+      const degrees = Math.round(Number(input.value));
+      return input.value !== '' && degrees >= 0 && degrees <= 360 ? degrees : null;
+    }
+    const colour = '#' + input.value.trim().replace(/^#/, '').toLowerCase();
+    return /^#[0-9a-f]{6}$/.test(colour) ? colour : null;
+  }
+
+  function buildEditor(fieldTpls) {
     const content = editor.querySelector('.ssl-colours');
-    for (const { key, label } of SslCustomTheme.fields) {
-      const row = colourTpl.content.firstElementChild.cloneNode(true);
+    let group;
+    for (const { group: title, key, label, type } of SslCustomTheme.fields) {
+      if (title !== group) {
+        group = title;
+        const heading = fieldTpls.group.content.firstElementChild.cloneNode(true);
+        heading.textContent = title;
+        content.append(heading);
+      }
+      const row = fieldTpls[type].content.firstElementChild.cloneNode(true);
       row.querySelector('span').textContent = label;
-      for (const input of row.querySelectorAll('input')) input.dataset.colour = key;
+      for (const input of row.querySelectorAll('input')) Object.assign(input.dataset, { field: key, type });
       content.append(row);
     }
 
     editor.addEventListener('input', (e) => {
-      const key = e.target.dataset.colour;
+      const key = e.target.dataset.field;
       if (!key) return;
-      const value = '#' + e.target.value.trim().replace(/^#/, '').toLowerCase();
-      // Wait until a hex field holds a full colour.
-      if (!/^#[0-9a-f]{6}$/.test(value)) return;
+      const value = parseField(e.target);
+      // Wait until a field holds a full value, e.g. a complete hex colour.
+      if (value === null) return;
       SslToggles.previewCustom({ ...SslToggles.getCustom(), [key]: value });
       syncEditor(e.target);
     });
-    // Leaving a hex field with a partial colour puts the current one back.
+    // Leaving a field with a partial value puts the current one back.
     editor.addEventListener('change', () => syncEditor());
     editor.addEventListener('click', (e) => {
       if (e.target === editor) closeEditor(false);
@@ -168,8 +189,8 @@ const SslModal = (() => {
   // `except` is the input being typed in, so its text isn't rewritten under the cursor.
   function syncEditor(except) {
     const colours = SslToggles.getCustom();
-    for (const input of editor.querySelectorAll('input[data-colour]')) {
-      if (input !== except) input.value = colours[input.dataset.colour];
+    for (const input of editor.querySelectorAll('input[data-field]')) {
+      if (input !== except) input.value = colours[input.dataset.field];
     }
   }
 

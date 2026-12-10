@@ -46,6 +46,11 @@ Your choices are saved and synced through your browser account, so they stay the
 ### 1.2.0
 
 - Added style picker with 10 build-in themes
+### 1.3.0
+
+- Added custom style picker
+- Added 5 extra special build-in themes
+- fixed certian missing colour overwrites for the themes
 
 ## Feature requests
 

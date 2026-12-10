@@ -1,0 +1,120 @@
+/* Nebula: deep space, picked by hand. Cosmic-indigo surfaces, star blue to violet as the accent
+   gradient, pale lilac text, teal, pink-red and star gold for states. The page gets a scattered
+   starfield over pink, violet and teal nebula clouds.
+   body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
+   last) wins the tie. */
+body,
+body.dark-theme,
+body.light-theme {
+    --nav-bar: #070617;
+    --default: #ecebff;
+    --light-default: #03030c;
+    --default-20: #c3c2ee;
+    --default-40: #9a98d2;
+    --default-60: #7270ad;
+    --default-80: #45437a;
+    --accent-blue: #6aa8ff;
+    --accent-blue-rgb: 106, 168, 255;
+    --blue-black-rgb: 34, 48, 92;
+    --accent-blue-20: #5a8fdb;
+    --accent-blue-40: #4a74b4;
+    --accent-blue-60: #3a5a8b;
+    --accent-blue-60-dark: var(--accent-blue-60);
+    --accent-blue-80: #283d60;
+    --accent-blue-80-dark: var(--accent-blue-80);
+    --accent-blue-90: #1c2a47;
+    --accent-blue-dark: var(--accent-blue);
+    --accent-blurple: #a67bff;
+    --accent-blurple-rgb: 166, 123, 255;
+    --accent-blurple-20: #8d68db;
+    --accent-blurple-40: #7355b3;
+    --accent-blurple-60: #58428a;
+    --accent-blurple-60-dark: var(--accent-blurple-60);
+    --accent-blurple-80: #3b2e60;
+    --accent-blurple-90: #2a2148;
+    --accent-blurple-95: #1f1a37;
+    --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
+    --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
+    --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
+    --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-60-dark: linear-gradient(132deg, var(--accent-blue-60-dark) 0%, var(--accent-blurple-60-dark) 100%);
+    --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
+    --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
+    --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
+    --alt: #2c2862;
+    --alt-20: #29255a;
+    --alt-40: #252151;
+    --alt-60: #211e48;
+    --alt-80: #1c1a3f;
+    --alt-90: #191736;
+    --grayscale: #0b0a1f;
+    --grayscale-dark: #070617;
+    --grayscale-g1: #151436;
+    --grayscale-g2: #201e4d;
+    --grayscale-g3: #2a255f;
+    --grayscale-g4: #322c72;
+    --positive: #4fe3c1;
+    --positive-20: #44c0a4;
+    --positive-40: #389b85;
+    --positive-60: #2c7566;
+    --positive-80: #1f4d46;
+    --library-rgb: 255, 207, 107;
+    --library: rgb(var(--library-rgb));
+    --negative: #ff5d8f;
+    --negative-20: #d94f7a;
+    --negative-40: #ad4063;
+    --negative-60: #7d314c;
+    --negative-80: #4d2235;
+    --negative-90: #331a2b;
+    --fade: linear-gradient(180deg, rgba(11, 10, 31, 0) 0%, rgba(11, 10, 31, .5) 24.4%, rgba(11, 10, 31, .8) 51.49%, #0b0a1f 100%);
+    --card-subtle: linear-gradient(180deg, #151436 0%, #2a255f 58.12%);
+    --coloured: #151436;
+    --overlay: #03030c;
+    --button-1: rgba(var(--white), .08);
+    --button-2: rgba(var(--white), .12);
+    --inner-1: rgba(var(--white), .2);
+    --inner-2: rgba(var(--white), .5);
+    --container-1: rgba(var(--black), .15);
+    --container-2: rgba(var(--black), .24);
+    --widget-default: rgba(var(--helper-dark), .4);
+    --widget-default-fallback: rgba(var(--helper-dark), .65);
+    --widget-active: rgba(var(--helper-dark), .65);
+    --widget-active-fallback: rgba(var(--helper-dark), .85);
+    --widget-super-subtle: rgba(var(--helper-dark), .12);
+    --widget-subtle: rgba(var(--helper-dark), .25);
+    --widget-emboss: inset 1px 1px 2px rgba(166, 123, 255, .3);
+    --elevation-s1: none;
+    --elevation-s2: none;
+    --elevation-s3: none;
+    --elevation-l1: none;
+    --elevation-l2: none;
+    --elevation-l3: none;
+    --elevation-sidebar: 4px 0 24px rgba(0, 0, 0, .5);
+    --elevation-user-card: 0 0 14px rgba(106, 168, 255, .2);
+    --elevation-s1-bottom-only: none;
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(11, 10, 31, 0), .04%, #0b0a1f 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(11, 10, 31, 0), .04%, #0b0a1f 84%);
+    --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #ffcf6b 102%);
+    --video-poster-background: #070617;
+}
+
+/* Page background: four star layers, each repeating on a tile of a different size so together they
+   look scattered rather than gridded, over pink, violet and teal nebula clouds. */
+body:not(#ssl-none) {
+    background-color: #07061a !important;
+    background-image:
+        radial-gradient(circle 1.5px at 17% 23%, rgba(255, 255, 255, .8) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 61% 71%, rgba(220, 230, 255, .7) 0 1px, transparent 1.5px),
+        radial-gradient(circle 2px at 83% 37%, rgba(255, 255, 255, .9) 0 1.5px, transparent 2px),
+        radial-gradient(circle 1px at 41% 89%, rgba(255, 255, 255, .5) 0 .5px, transparent 1px),
+        radial-gradient(ellipse 60% 45% at 78% 25%, rgba(255, 93, 143, .16), transparent 70%),
+        radial-gradient(ellipse 70% 50% at 25% 70%, rgba(166, 123, 255, .18), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 55% 50%, rgba(79, 227, 193, .08), transparent 70%),
+        linear-gradient(160deg, #0e0c28 0%, #07061a 100%) !important;
+    background-size: 173px 173px, 241px 241px, 307px 307px, 131px 131px, auto, auto, auto, auto !important;
+    background-attachment: fixed !important;
+}
+
+ss-room-box {
+    background-color: var(--alt-60) !important;
+}

@@ -1,0 +1,112 @@
+/* Lo-fi Cafe: a cosy study corner, picked by hand. Espresso-brown surfaces, caramel to dusty
+   rose as the accent gradient, cream text, sage, brick red and honey for states. No neon at all:
+   the page just gets a warm lamplight glow in the top corner.
+   body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
+   last) wins the tie. */
+body,
+body.dark-theme,
+body.light-theme {
+    --nav-bar: #17110d;
+    --default: #f3e6d3;
+    --light-default: #0f0b08;
+    --default-20: #dcc9b0;
+    --default-40: #bea78b;
+    --default-60: #94806a;
+    --default-80: #5e4f42;
+    --accent-blue: #d4894a;
+    --accent-blue-rgb: 212, 137, 74;
+    --blue-black-rgb: 70, 48, 31;
+    --accent-blue-20: #b37440;
+    --accent-blue-40: #8f5e36;
+    --accent-blue-60: #6b482b;
+    --accent-blue-60-dark: var(--accent-blue-60);
+    --accent-blue-80: #46321f;
+    --accent-blue-80-dark: var(--accent-blue-80);
+    --accent-blue-90: #32251a;
+    --accent-blue-dark: var(--accent-blue);
+    --accent-blurple: #c97b84;
+    --accent-blurple-rgb: 201, 123, 132;
+    --accent-blurple-20: #aa6870;
+    --accent-blurple-40: #88565c;
+    --accent-blurple-60: #674447;
+    --accent-blurple-60-dark: var(--accent-blurple-60);
+    --accent-blurple-80: #453133;
+    --accent-blurple-90: #342727;
+    --accent-blurple-95: #2a1f1c;
+    --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
+    --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
+    --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
+    --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-60-dark: linear-gradient(132deg, var(--accent-blue-60-dark) 0%, var(--accent-blurple-60-dark) 100%);
+    --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
+    --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
+    --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
+    --alt: #4a3a2f;
+    --alt-20: #45362c;
+    --alt-40: #3f3229;
+    --alt-60: #392d25;
+    --alt-80: #322821;
+    --alt-90: #2e241e;
+    --grayscale: #1e1612;
+    --grayscale-dark: #17110d;
+    --grayscale-g1: #261c17;
+    --grayscale-g2: #2e231c;
+    --grayscale-g3: #372a22;
+    --grayscale-g4: #42332a;
+    --positive: #9cb380;
+    --positive-20: #85996d;
+    --positive-40: #6d7d5a;
+    --positive-60: #556147;
+    --positive-80: #3b4233;
+    --library-rgb: 232, 184, 92;
+    --library: rgb(var(--library-rgb));
+    --negative: #d0614f;
+    --negative-20: #b05444;
+    --negative-40: #8c4538;
+    --negative-60: #69372d;
+    --negative-80: #462821;
+    --negative-90: #331f1a;
+    --fade: linear-gradient(180deg, rgba(30, 22, 18, 0) 0%, rgba(30, 22, 18, .5) 24.4%, rgba(30, 22, 18, .8) 51.49%, #1e1612 100%);
+    --card-subtle: linear-gradient(180deg, #261c17 0%, #372a22 58.12%);
+    --coloured: #261c17;
+    --overlay: #0f0b08;
+    --button-1: rgba(var(--white), .08);
+    --button-2: rgba(var(--white), .12);
+    --inner-1: rgba(var(--white), .2);
+    --inner-2: rgba(var(--white), .5);
+    --container-1: rgba(var(--black), .15);
+    --container-2: rgba(var(--black), .24);
+    --widget-default: rgba(var(--helper-dark), .4);
+    --widget-default-fallback: rgba(var(--helper-dark), .65);
+    --widget-active: rgba(var(--helper-dark), .65);
+    --widget-active-fallback: rgba(var(--helper-dark), .85);
+    --widget-super-subtle: rgba(var(--helper-dark), .12);
+    --widget-subtle: rgba(var(--helper-dark), .25);
+    --widget-emboss: inset 1px 1px 2px rgba(243, 230, 211, .2);
+    --elevation-s1: none;
+    --elevation-s2: none;
+    --elevation-s3: none;
+    --elevation-l1: none;
+    --elevation-l2: none;
+    --elevation-l3: none;
+    --elevation-sidebar: 4px 0 24px rgba(0, 0, 0, .45);
+    --elevation-user-card: 0 3px 9px rgba(0, 0, 0, .3);
+    --elevation-s1-bottom-only: none;
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(30, 22, 18, 0), .04%, #1e1612 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(30, 22, 18, 0), .04%, #1e1612 84%);
+    --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #e8b85c 102%);
+    --video-poster-background: #17110d;
+}
+
+/* Page background: warm lamplight from the top corner, with a hint of rose in the opposite one. */
+body:not(#ssl-none) {
+    background-color: #1a130f !important;
+    background-image:
+        radial-gradient(circle at 85% 10%, rgba(255, 190, 120, .16), transparent 45%),
+        radial-gradient(circle at 10% 100%, rgba(201, 123, 132, .08), transparent 50%) !important;
+    background-attachment: fixed !important;
+}
+
+ss-room-box {
+    background-color: var(--alt-60) !important;
+}

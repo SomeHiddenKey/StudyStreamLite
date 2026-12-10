@@ -76,7 +76,17 @@
   <label><span></span><input type="checkbox"></label>
 </template>
 
-<!-- One per base colour of the custom theme: a hex field and a colour picker, kept in sync. -->
+<!-- One per colour of the custom theme: a hex field and a colour picker, kept in sync. -->
 <template class="ssl-colour-template">
   <label><span></span><span class="ssl-colour-inputs"><input type="text" spellcheck="false" maxlength="7"><input type="color"></span></label>
+</template>
+
+<!-- The page background's gradient angle: a slider and its value in degrees, kept in sync. -->
+<template class="ssl-angle-template">
+  <label><span></span><span class="ssl-colour-inputs"><input type="range" min="0" max="360" step="5"><input type="number" min="0" max="360"></span></label>
+</template>
+
+<!-- One heading per group of fields. -->
+<template class="ssl-group-template">
+  <h4></h4>
 </template>

@@ -1,0 +1,118 @@
+/* Cyberpunk: neon city at night, picked by hand. Violet-black surfaces, hot magenta to electric
+   cyan as the accent gradient, ice-cyan text fading into violet, neon green, red-orange and
+   yellow for states. Shadows glow in the accent colours, and the page background is a faint cyan
+   grid over a magenta horizon glow.
+   body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
+   last) wins the tie. */
+body,
+body.dark-theme,
+body.light-theme {
+    --nav-bar: #06030d;
+    --default: #e0fbff;
+    --light-default: #030108;
+    --default-20: #b3e5f2;
+    --default-40: #86c0d6;
+    --default-60: #6a7bb0;
+    --default-80: #3d3f6e;
+    --accent-blue: #ff2a6d;
+    --accent-blue-rgb: 255, 42, 109;
+    --blue-black-rgb: 61, 14, 51;
+    --accent-blue-20: #e0235f;
+    --accent-blue-40: #b81e52;
+    --accent-blue-60: #851a46;
+    --accent-blue-60-dark: var(--accent-blue-60);
+    --accent-blue-80: #4d1438;
+    --accent-blue-80-dark: var(--accent-blue-80);
+    --accent-blue-90: #2f0f2b;
+    --accent-blue-dark: var(--accent-blue);
+    --accent-blurple: #05d9e8;
+    --accent-blurple-rgb: 5, 217, 232;
+    --accent-blurple-20: #06b8c9;
+    --accent-blurple-40: #0893a3;
+    --accent-blurple-60: #0b6a7a;
+    --accent-blurple-60-dark: var(--accent-blurple-60);
+    --accent-blurple-80: #0d3f4f;
+    --accent-blurple-90: #0d2838;
+    --accent-blurple-95: #0c1a29;
+    --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
+    --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
+    --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
+    --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-60-dark: linear-gradient(132deg, var(--accent-blue-60-dark) 0%, var(--accent-blurple-60-dark) 100%);
+    --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
+    --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
+    --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
+    --alt: #2d1b55;
+    --alt-20: #29194d;
+    --alt-40: #241644;
+    --alt-60: #1f133b;
+    --alt-80: #1a1033;
+    --alt-90: #160d2c;
+    --grayscale: #0a0614;
+    --grayscale-dark: #06030d;
+    --grayscale-g1: #1a0e33;
+    --grayscale-g2: #27174d;
+    --grayscale-g3: #321e61;
+    --grayscale-g4: #3d2474;
+    --positive: #00ff9f;
+    --positive-20: #00d685;
+    --positive-40: #02a86a;
+    --positive-60: #057a51;
+    --positive-80: #074a37;
+    --library-rgb: 252, 238, 10;
+    --library: rgb(var(--library-rgb));
+    --negative: #ff4d2e;
+    --negative-20: #d9432a;
+    --negative-40: #a83626;
+    --negative-60: #772a22;
+    --negative-80: #461e1d;
+    --negative-90: #2c1619;
+    --fade: linear-gradient(180deg, rgba(10, 6, 20, 0) 0%, rgba(10, 6, 20, .5) 24.4%, rgba(10, 6, 20, .8) 51.49%, #0a0614 100%);
+    --card-subtle: linear-gradient(180deg, #1a0e33 0%, #321e61 58.12%);
+    --coloured: #1a0e33;
+    --overlay: #030108;
+    --button-1: rgba(var(--white), .08);
+    --button-2: rgba(var(--white), .12);
+    --inner-1: rgba(var(--white), .2);
+    --inner-2: rgba(var(--white), .5);
+    --container-1: rgba(var(--black), .15);
+    --container-2: rgba(var(--black), .24);
+    --widget-default: rgba(var(--helper-dark), .4);
+    --widget-default-fallback: rgba(var(--helper-dark), .65);
+    --widget-active: rgba(var(--helper-dark), .65);
+    --widget-active-fallback: rgba(var(--helper-dark), .85);
+    --widget-super-subtle: rgba(var(--helper-dark), .12);
+    --widget-subtle: rgba(var(--helper-dark), .25);
+    --widget-emboss: inset 1px 1px 2px rgba(5, 217, 232, .4);
+    --elevation-s1: none;
+    --elevation-s2: none;
+    --elevation-s3: none;
+    --elevation-l1: none;
+    --elevation-l2: none;
+    --elevation-l3: none;
+    --elevation-sidebar: 4px 0 24px rgba(255, 42, 109, .18);
+    --elevation-user-card: 0 0 12px rgba(5, 217, 232, .25);
+    --elevation-s1-bottom-only: none;
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(10, 6, 20, 0), .04%, #0a0614 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(10, 6, 20, 0), .04%, #0a0614 84%);
+    --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #fcee0a 102%);
+    --video-poster-background: #06030d;
+}
+
+/* Page background: a magenta horizon glow rising from the bottom, under a faint cyan grid that
+   stays put while the page scrolls. */
+body:not(#ssl-none) {
+    background-color: #07010f !important;
+    background-image:
+        radial-gradient(ellipse at 50% 120%, rgba(255, 42, 109, .28), transparent 60%),
+        linear-gradient(rgba(5, 217, 232, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(5, 217, 232, .05) 1px, transparent 1px) !important;
+    background-size: auto, 40px 40px, 40px 40px !important;
+    background-attachment: fixed !important;
+}
+
+/* Rooms get a thin neon edge. */
+ss-room-box {
+    background-color: var(--alt-60) !important;
+    box-shadow: inset 0 0 0 1px rgba(5, 217, 232, .18) !important;
+}

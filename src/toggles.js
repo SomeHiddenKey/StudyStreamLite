@@ -36,7 +36,7 @@ const SslToggles = (() => {
     chrome.storage.sync.set({ [STORAGE_KEY]: state });
   }
 
-  const customColours = () => ({ ...SslCustomTheme.defaults, ...state.custom });
+  const customColours = () => SslCustomTheme.withDefaults(state.custom);
 
   // Theme files ship with the extension (web_accessible_resources), so fetching them is local.
   async function loadTheme() {

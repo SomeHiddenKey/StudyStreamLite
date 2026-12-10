@@ -1,0 +1,123 @@
+/* Aurora: northern lights over a night sky, picked by hand. Midnight-blue surfaces, aurora
+   green to violet as the accent gradient, starlight text, spring green, red-pink and pale gold for
+   states. The page gets glowing aurora bands across the top under a scattering of stars.
+   body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
+   last) wins the tie. */
+body,
+body.dark-theme,
+body.light-theme {
+    --nav-bar: #050812;
+    --default: #e6f0ff;
+    --light-default: #02040a;
+    --default-20: #bccbe8;
+    --default-40: #93a6cc;
+    --default-60: #6b80aa;
+    --default-80: #3f4d73;
+    --accent-blue: #089e5f;
+    --accent-blue-rgb: 8, 158, 95;
+    --blue-black-rgb: 7, 48, 42;
+    --accent-blue-20: #088151;
+    --accent-blue-40: #086343;
+    --accent-blue-60: #074634;
+    --accent-blue-60-dark: var(--accent-blue-60);
+    --accent-blue-80: #072826;
+    --accent-blue-80-dark: var(--accent-blue-80);
+    --accent-blue-90: #071a1f;
+    --accent-blue-dark: var(--accent-blue);
+    --accent-blurple: #b77bff;
+    --accent-blurple-rgb: 183, 123, 255;
+    --accent-blurple-20: #9b68d9;
+    --accent-blurple-40: #7d55b0;
+    --accent-blurple-60: #5e4285;
+    --accent-blurple-60-dark: var(--accent-blurple-60);
+    --accent-blurple-80: #3c2d59;
+    --accent-blurple-90: #29203f;
+    --accent-blurple-95: #1f1a31;
+    --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
+    --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
+    --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
+    --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-60-dark: linear-gradient(132deg, var(--accent-blue-60-dark) 0%, var(--accent-blurple-60-dark) 100%);
+    --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
+    --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
+    --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
+    --alt: #243156;
+    --alt-20: #212d4f;
+    --alt-40: #1d2846;
+    --alt-60: #1a233e;
+    --alt-80: #161e35;
+    --alt-90: #131a2e;
+    --grayscale: #070b18;
+    --grayscale-dark: #050812;
+    --grayscale-g1: #0c1224;
+    --grayscale-g2: #111830;
+    --grayscale-g3: #161f3c;
+    --grayscale-g4: #1d284b;
+    --positive: #9be564;
+    --positive-20: #84c255;
+    --positive-40: #6b9c46;
+    --positive-60: #517536;
+    --positive-80: #354b25;
+    --library-rgb: 255, 210, 122;
+    --library: rgb(var(--library-rgb));
+    --negative: #ff6e8a;
+    --negative-20: #d95d76;
+    --negative-40: #ad4b5f;
+    --negative-60: #7d3846;
+    --negative-80: #4d252f;
+    --negative-90: #321b23;
+    --fade: linear-gradient(180deg, rgba(7, 11, 24, 0) 0%, rgba(7, 11, 24, .5) 24.4%, rgba(7, 11, 24, .8) 51.49%, #070b18 100%);
+    --card-subtle: linear-gradient(180deg, #0c1224 0%, #161f3c 58.12%);
+    --coloured: #0c1224;
+    --overlay: #02040a;
+    --button-1: rgba(var(--white), .08);
+    --button-2: rgba(var(--white), .12);
+    --inner-1: rgba(var(--white), .2);
+    --inner-2: rgba(var(--white), .5);
+    --container-1: rgba(var(--black), .15);
+    --container-2: rgba(var(--black), .24);
+    --widget-default: rgba(var(--helper-dark), .4);
+    --widget-default-fallback: rgba(var(--helper-dark), .65);
+    --widget-active: rgba(var(--helper-dark), .65);
+    --widget-active-fallback: rgba(var(--helper-dark), .85);
+    --widget-super-subtle: rgba(var(--helper-dark), .12);
+    --widget-subtle: rgba(var(--helper-dark), .25);
+    --widget-emboss: inset 1px 1px 2px rgba(52, 245, 164, .3);
+    --elevation-s1: none;
+    --elevation-s2: none;
+    --elevation-s3: none;
+    --elevation-l1: none;
+    --elevation-l2: none;
+    --elevation-l3: none;
+    --elevation-sidebar: 4px 0 24px rgba(0, 0, 0, .5);
+    --elevation-user-card: 0 0 14px rgba(183, 123, 255, .2);
+    --elevation-s1-bottom-only: none;
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(7, 11, 24, 0), .04%, #070b18 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(7, 11, 24, 0), .04%, #070b18 84%);
+    --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #ffd27a 102%);
+    --video-poster-background: #050812;
+}
+
+/* Page background: green, violet and cyan aurora bands across the top of the sky, a few stars,
+   and the sky darkening towards the horizon. */
+body:not(#ssl-none) {
+    background-color: #050812 !important;
+    background-image:
+        radial-gradient(circle 1.5px at 12% 22%, rgba(255, 255, 255, .85) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 27% 9%, rgba(255, 255, 255, .7) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 44% 31%, rgba(255, 255, 255, .6) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 58% 6%, rgba(255, 255, 255, .8) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 73% 27%, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 88% 12%, rgba(255, 255, 255, .85) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 95% 38%, rgba(255, 255, 255, .5) 0 1px, transparent 1.5px),
+        radial-gradient(circle 1.5px at 6% 41%, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
+        radial-gradient(ellipse 80% 30% at 30% 8%, rgba(52, 245, 164, .22), transparent 70%),
+        radial-gradient(ellipse 70% 28% at 70% 14%, rgba(183, 123, 255, .2), transparent 70%),
+        radial-gradient(ellipse 60% 20% at 50% 4%, rgba(61, 220, 255, .15), transparent 70%),
+        linear-gradient(180deg, #0a1430 0%, #050812 60%) !important;
+    background-attachment: fixed !important;
+}
+
+ss-room-box {
+    background-color: var(--alt-60) !important;
+}

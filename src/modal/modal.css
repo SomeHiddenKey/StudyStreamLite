@@ -189,6 +189,21 @@
   font-family: monospace;
 }
 
+#ssl-modal input[type="number"] {
+  width: 56px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 6px;
+  background: var(--grayscale-g2, #2e3141);
+  color: var(--default-20, #d1d2ef);
+  font: inherit;
+}
+
+#ssl-modal input[type="range"] {
+  width: 120px;
+  accent-color: var(--accent-blue, #5a84fa);
+}
+
 #ssl-modal input[type="color"] {
   width: 32px;
   height: 26px;

@@ -1,4 +1,4 @@
-/* Catppuccin Mocha (catppuccin.com): soft dark base, pastel mauve to pink as the accent
+/* Catppuccin Mocha (catppuccin.com): soft dark blue-grey base, sapphire to teal as the accent
    gradient, pastel green, red and peach for states.
    body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
    last) wins the tie. */
@@ -12,26 +12,26 @@ body.light-theme {
     --default-40: #9aa0ba;
     --default-60: #7f849c;
     --default-80: #4e5165;
-    --accent-blue: #cba6f7;
-    --accent-blue-rgb: 203, 166, 247;
-    --blue-black-rgb: 73, 64, 96;
-    --accent-blue-20: #a88bcf;
-    --accent-blue-40: #8670a7;
-    --accent-blue-60: #63547e;
+    --accent-blue: #1b92c8;
+    --accent-blue-rgb: 27, 146, 200;
+    --blue-black-rgb: 29, 59, 84;
+    --accent-blue-20: #1c7ba9;
+    --accent-blue-40: #1c648a;
+    --accent-blue-60: #1d4c6c;
     --accent-blue-60-dark: var(--accent-blue-60);
-    --accent-blue-80: #413956;
+    --accent-blue-80: #1d354d;
     --accent-blue-80-dark: var(--accent-blue-80);
-    --accent-blue-90: #2f2c42;
+    --accent-blue-90: #1e2a3d;
     --accent-blue-dark: var(--accent-blue);
-    --accent-blurple: #f5c2e7;
-    --accent-blurple-rgb: 245, 194, 231;
-    --accent-blurple-20: #caa1c2;
-    --accent-blurple-40: #9f809d;
-    --accent-blurple-60: #746078;
+    --accent-blurple: #94e2d5;
+    --accent-blurple-rgb: 148, 226, 213;
+    --accent-blurple-20: #7cbbb4;
+    --accent-blurple-40: #659492;
+    --accent-blurple-60: #4d6c71;
     --accent-blurple-60-dark: var(--accent-blurple-60);
-    --accent-blurple-80: #493f53;
-    --accent-blurple-90: #332e40;
-    --accent-blurple-95: #292637;
+    --accent-blurple-80: #36454f;
+    --accent-blurple-90: #2a323f;
+    --accent-blurple-95: #242836;
     --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
     --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
     --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);

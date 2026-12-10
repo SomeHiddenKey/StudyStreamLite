@@ -1,37 +1,37 @@
-/* Rose Pine (rosepinetheme.com): dusky violet base, iris to rose as the accent gradient,
-   foam, love and gold for states.
+/* Rose Pine (rosepinetheme.com): warm plum-charcoal base, pine to foam as the accent gradient,
+   mint, love and gold for states.
    body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
    last) wins the tie. */
 body,
 body.dark-theme,
 body.light-theme {
-    --nav-bar: #13111c;
-    --default: #e0def4;
-    --light-default: #0e0c15;
-    --default-20: #bab8d0;
-    --default-40: #9591ab;
-    --default-60: #6e6a86;
-    --default-80: #444055;
-    --accent-blue: #c4a7e7;
-    --accent-blue-rgb: 196, 167, 231;
-    --blue-black-rgb: 68, 59, 85;
-    --accent-blue-20: #a28ac0;
-    --accent-blue-40: #806d99;
-    --accent-blue-60: #5d5172;
+    --nav-bar: #151216;
+    --default: #e8e1e6;
+    --light-default: #0e0c0f;
+    --default-20: #c8c0c9;
+    --default-40: #a99fac;
+    --default-60: #887d8e;
+    --default-80: #524a56;
+    --accent-blue: #3a89aa;
+    --accent-blue-rgb: 58, 137, 170;
+    --blue-black-rgb: 36, 52, 64;
+    --accent-blue-20: #34728e;
+    --accent-blue-40: #2e5c72;
+    --accent-blue-60: #284555;
     --accent-blue-60-dark: var(--accent-blue-60);
-    --accent-blue-80: #3b344b;
+    --accent-blue-80: #222f39;
     --accent-blue-80-dark: var(--accent-blue-80);
-    --accent-blue-90: #2a2537;
+    --accent-blue-90: #1f232b;
     --accent-blue-dark: var(--accent-blue);
-    --accent-blurple: #ebbcba;
-    --accent-blurple-rgb: 235, 188, 186;
-    --accent-blurple-20: #c19b9c;
-    --accent-blurple-40: #977a7e;
-    --accent-blurple-60: #6d5960;
+    --accent-blurple: #9ccfd8;
+    --accent-blurple-rgb: 156, 207, 216;
+    --accent-blurple-20: #82aab3;
+    --accent-blurple-40: #69868d;
+    --accent-blurple-60: #4f6168;
     --accent-blurple-60-dark: var(--accent-blurple-60);
-    --accent-blurple-80: #433842;
-    --accent-blurple-90: #2e2833;
-    --accent-blurple-95: #241f2c;
+    --accent-blurple-80: #363d42;
+    --accent-blurple-90: #292a30;
+    --accent-blurple-95: #222126;
     --accent-gradient: linear-gradient(132deg, var(--accent-blue) 0%, var(--accent-blurple) 100%);
     --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
     --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
@@ -40,35 +40,35 @@ body.light-theme {
     --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
     --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
     --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
-    --alt: #403d52;
-    --alt-20: #383549;
-    --alt-40: #302e40;
-    --alt-60: #292636;
-    --alt-80: #211f2d;
-    --alt-90: #1d1b29;
-    --grayscale: #191724;
-    --grayscale-dark: #13111c;
-    --grayscale-g1: #1f1d2e;
-    --grayscale-g2: #26233a;
-    --grayscale-g3: #2f2c45;
-    --grayscale-g4: #393552;
-    --positive: #9ccfd8;
-    --positive-20: #82aab4;
-    --positive-40: #688590;
-    --positive-60: #4d616c;
-    --positive-80: #333c48;
+    --alt: #433a44;
+    --alt-20: #3b333c;
+    --alt-40: #332c34;
+    --alt-60: #2c262d;
+    --alt-80: #241f25;
+    --alt-90: #201b21;
+    --grayscale: #1c181d;
+    --grayscale-dark: #151216;
+    --grayscale-g1: #231e24;
+    --grayscale-g2: #2a242b;
+    --grayscale-g3: #322b33;
+    --grayscale-g4: #3b333c;
+    --positive: #a3d9b1;
+    --positive-20: #88b293;
+    --positive-40: #6d8c76;
+    --positive-60: #526558;
+    --positive-80: #373f3b;
     --library-rgb: 246, 193, 119;
     --library: rgb(var(--library-rgb));
     --negative: #eb6f92;
-    --negative-20: #c15d7c;
-    --negative-40: #974c66;
-    --negative-60: #6d3a50;
-    --negative-80: #43293a;
-    --negative-90: #2e202f;
-    --fade: linear-gradient(180deg, rgba(25, 23, 36, 0) 0%, rgba(25, 23, 36, .5) 24.4%, rgba(25, 23, 36, .8) 51.49%, #191724 100%);
-    --card-subtle: linear-gradient(180deg, #1f1d2e 0%, #26233a 58.12%);
-    --coloured: #1f1d2e;
-    --overlay: #0e0c15;
+    --negative-20: #c25e7b;
+    --negative-40: #984c63;
+    --negative-60: #6f3b4c;
+    --negative-80: #452934;
+    --negative-90: #312129;
+    --fade: linear-gradient(180deg, rgba(28, 24, 29, 0) 0%, rgba(28, 24, 29, .5) 24.4%, rgba(28, 24, 29, .8) 51.49%, #1c181d 100%);
+    --card-subtle: linear-gradient(180deg, #231e24 0%, #2a242b 58.12%);
+    --coloured: #231e24;
+    --overlay: #0e0c0f;
     --button-1: rgba(var(--white), .08);
     --button-2: rgba(var(--white), .12);
     --inner-1: rgba(var(--white), .2);
@@ -91,10 +91,10 @@ body.light-theme {
     --elevation-sidebar: 4px 0 24px rgba(var(--black), .4);
     --elevation-user-card: 0 3px 9px rgba(var(--black), .2);
     --elevation-s1-bottom-only: none;
-    --vibe-slider-fade-left: linear-gradient(270deg, rgba(25, 23, 36, 0), .04%, #191724 84%);
-    --vibe-slider-fade-right: linear-gradient(90deg, rgba(25, 23, 36, 0), .04%, #191724 84%);
+    --vibe-slider-fade-left: linear-gradient(270deg, rgba(28, 24, 29, 0), .04%, #1c181d 84%);
+    --vibe-slider-fade-right: linear-gradient(90deg, rgba(28, 24, 29, 0), .04%, #1c181d 84%);
     --save-x-paywall-gradient: linear-gradient(93deg, var(--default-40) 50%, #f6c177 102%);
-    --video-poster-background: #13111c;
+    --video-poster-background: #151216;
 }
 
 ss-room-box {
