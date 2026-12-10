@@ -18,19 +18,52 @@
           </button>
         </div>
         <mat-dialog-content _ngcontent-ng-c767779874 class="mat-mdc-dialog-content mdc-dialog__content"></mat-dialog-content>
-        <!-- Theme picker, removed when the config declares no themes. A custom listbox instead of a
-             <select>, so the theme applies while arrowing through the open list. -->
+        <!-- Theme picker. A custom listbox instead of a <select>, so the theme applies while arrowing
+             through the open list. The pencil, shown only for the Custom theme, opens the editor below. -->
         <div class="ssl-theme">
           <span id="ssl-theme-label">Theme</span>
-          <div class="ssl-picker">
-            <button type="button" class="ssl-picker-button" aria-haspopup="listbox" aria-expanded="false"
-                aria-labelledby="ssl-theme-label"></button>
-            <ul class="ssl-picker-list" role="listbox" tabindex="-1" aria-labelledby="ssl-theme-label" hidden></ul>
+          <div class="ssl-theme-controls">
+            <button type="button" class="ssl-edit-custom" title="Edit custom theme" aria-label="Edit custom theme" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </button>
+            <div class="ssl-picker">
+              <button type="button" class="ssl-picker-button" aria-haspopup="listbox" aria-expanded="false"
+                  aria-labelledby="ssl-theme-label"></button>
+              <ul class="ssl-picker-list" role="listbox" tabindex="-1" aria-labelledby="ssl-theme-label" hidden></ul>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </mat-dialog-container>
+</div>
+
+<!-- Custom theme editor: a second dialog over the settings. Its backdrop is transparent so the
+     live preview isn't dimmed. -->
+<div class="ssl-editor" hidden>
+  <div class="ssl-pane">
+    <mat-dialog-container tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ssl-editor-title"
+        class="mat-mdc-dialog-container mdc-dialog cdk-dialog-container mdc-dialog--open"
+        style="--mat-dialog-transition-duration: 150ms;">
+      <div class="mat-mdc-dialog-inner-container mdc-dialog__container">
+        <div class="mat-mdc-dialog-surface mdc-dialog__surface">
+          <div _ngcontent-ng-c767779874 class="mat-header">
+            <h2 _ngcontent-ng-c767779874 class="mat-mdc-dialog-title mdc-dialog__title" id="ssl-editor-title">Custom theme</h2>
+          </div>
+          <mat-dialog-content _ngcontent-ng-c767779874 class="mat-mdc-dialog-content mdc-dialog__content ssl-colours"></mat-dialog-content>
+          <div class="ssl-editor-actions">
+            <button type="button" class="ssl-button ssl-editor-reset">Reset to defaults</button>
+            <button type="button" class="ssl-button ssl-editor-cancel">Cancel</button>
+            <button type="button" class="ssl-button ssl-button-primary ssl-editor-save">Save</button>
+          </div>
+        </div>
+      </div>
+    </mat-dialog-container>
+  </div>
 </div>
 
 <!-- One per section in the config's `toggles`. -->
@@ -41,4 +74,9 @@
 <!-- One per toggle. -->
 <template class="ssl-toggle-template">
   <label><span></span><input type="checkbox"></label>
+</template>
+
+<!-- One per base colour of the custom theme: a hex field and a colour picker, kept in sync. -->
+<template class="ssl-colour-template">
+  <label><span></span><span class="ssl-colour-inputs"><input type="text" spellcheck="false" maxlength="7"><input type="color"></span></label>
 </template>

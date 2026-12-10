@@ -2,6 +2,7 @@
 const SslModal = (() => {
   const modal = document.createElement('div');
   modal.id = 'ssl-modal';
+  let settingsPane, editor;
 
   const loaded = fetch(chrome.runtime.getURL('src/modal/modal.html'))
     .then((res) => res.text())
@@ -12,8 +13,10 @@ const SslModal = (() => {
     tpl.innerHTML = html;
     const sectionTpl = tpl.content.querySelector('.ssl-section-template');
     const toggleTpl = tpl.content.querySelector('.ssl-toggle-template');
+    const colourTpl = tpl.content.querySelector('.ssl-colour-template');
     sectionTpl.remove();
     toggleTpl.remove();
+    colourTpl.remove();
 
     const content = tpl.content.querySelector('mat-dialog-content');
     for (const [title, items] of Object.entries(SSL_CONFIG.toggles)) {
@@ -28,9 +31,10 @@ const SslModal = (() => {
       content.append(section);
     }
 
-    const themeRow = tpl.content.querySelector('.ssl-theme');
-    if (SslToggles.themes.length) buildPicker(themeRow);
-    else themeRow.remove();
+    buildPicker(tpl.content.querySelector('.ssl-theme'));
+    settingsPane = tpl.content.querySelector('.ssl-pane');
+    editor = tpl.content.querySelector('.ssl-editor');
+    buildEditor(colourTpl);
 
     modal.append(tpl.content);
     modal.querySelector('.close-modal').addEventListener('click', close);
@@ -53,7 +57,7 @@ const SslModal = (() => {
     const list = row.querySelector('.ssl-picker-list');
     let before = '';
 
-    for (const name of ['', ...SslToggles.themes]) {
+    for (const name of ['', ...SslToggles.themes, SslToggles.CUSTOM]) {
       const option = document.createElement('li');
       option.role = 'option';
       option.dataset.theme = name;
@@ -75,6 +79,8 @@ const SslModal = (() => {
       list.hidden = true;
       button.setAttribute('aria-expanded', 'false');
       SslToggles.setTheme(save ? SslToggles.getTheme() : before);
+      // Chrome sends no storage change when the saved theme didn't change, so refresh here.
+      syncPicker();
       button.focus();
     }
 
@@ -121,6 +127,76 @@ const SslModal = (() => {
       if (!row.contains(e.relatedTarget)) closeList(true);
     });
     closePicker = () => closeList(true);
+    row.querySelector('.ssl-edit-custom').addEventListener('click', openEditor);
+  }
+
+  // Colour changes preview live; Save stores them, Cancel, Escape or a click outside the editor
+  // goes back to the colours from before it opened, Reset to the site's own colours.
+  let coloursBefore = null;
+
+  function buildEditor(colourTpl) {
+    const content = editor.querySelector('.ssl-colours');
+    for (const { key, label } of SslCustomTheme.fields) {
+      const row = colourTpl.content.firstElementChild.cloneNode(true);
+      row.querySelector('span').textContent = label;
+      for (const input of row.querySelectorAll('input')) input.dataset.colour = key;
+      content.append(row);
+    }
+
+    editor.addEventListener('input', (e) => {
+      const key = e.target.dataset.colour;
+      if (!key) return;
+      const value = '#' + e.target.value.trim().replace(/^#/, '').toLowerCase();
+      // Wait until a hex field holds a full colour.
+      if (!/^#[0-9a-f]{6}$/.test(value)) return;
+      SslToggles.previewCustom({ ...SslToggles.getCustom(), [key]: value });
+      syncEditor(e.target);
+    });
+    // Leaving a hex field with a partial colour puts the current one back.
+    editor.addEventListener('change', () => syncEditor());
+    editor.addEventListener('click', (e) => {
+      if (e.target === editor) closeEditor(false);
+    });
+    editor.querySelector('.ssl-editor-reset').addEventListener('click', () => {
+      SslToggles.previewCustom({ ...SslCustomTheme.defaults });
+      syncEditor();
+    });
+    editor.querySelector('.ssl-editor-cancel').addEventListener('click', () => closeEditor(false));
+    editor.querySelector('.ssl-editor-save').addEventListener('click', () => closeEditor(true));
+  }
+
+  // `except` is the input being typed in, so its text isn't rewritten under the cursor.
+  function syncEditor(except) {
+    const colours = SslToggles.getCustom();
+    for (const input of editor.querySelectorAll('input[data-colour]')) {
+      if (input !== except) input.value = colours[input.dataset.colour];
+    }
+  }
+
+  function openEditor() {
+    closePicker();
+    // The saved value, null when no custom theme is set up yet, so Cancel keeps it that way.
+    coloursBefore = SslToggles.getSavedCustom();
+    syncEditor();
+    // Keep the settings behind out of reach: saving there would also store the previewed colours.
+    settingsPane.inert = true;
+    editor.hidden = false;
+    editor.querySelector('input').focus();
+  }
+
+  function hideEditor() {
+    editor.hidden = true;
+    settingsPane.inert = false;
+    // The pencil is hidden when another tab switched away from Custom.
+    const pencil = modal.querySelector('.ssl-edit-custom');
+    (pencil.hidden ? modal.querySelector('.ssl-picker-button') : pencil).focus();
+  }
+
+  function closeEditor(save) {
+    if (editor.hidden) return;
+    hideEditor();
+    if (save) SslToggles.setCustom(SslToggles.getCustom());
+    else SslToggles.previewCustom(coloursBefore);
   }
 
   function syncPicker() {
@@ -128,6 +204,7 @@ const SslModal = (() => {
     if (!button) return;
     const theme = SslToggles.getTheme();
     button.textContent = themeLabel(theme);
+    modal.querySelector('.ssl-edit-custom').hidden = theme !== SslToggles.CUSTOM;
     for (const option of modal.querySelectorAll('.ssl-picker-list li')) {
       option.setAttribute('aria-selected', option.dataset.theme === theme);
     }
@@ -145,6 +222,7 @@ const SslModal = (() => {
 
   function close() {
     closePicker();
+    closeEditor(false);
     modal.remove();
   }
 
@@ -155,9 +233,17 @@ const SslModal = (() => {
     if (e.target === modal) close();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.isConnected) close();
+    if (e.key !== 'Escape' || !modal.isConnected) return;
+    // Escape closes the editor first, then the settings.
+    if (editor.hidden) close();
+    else closeEditor(false);
   });
   SslToggles.onChange(syncSwitches);
+  // Listeners only hear other tabs' saves (and the first load), not this tab's own. When another
+  // tab saves while the editor is open, its settings apply, so drop the edit.
+  SslToggles.onChange(() => {
+    if (editor && !editor.hidden) hideEditor();
+  });
 
   return {
     toggle() {

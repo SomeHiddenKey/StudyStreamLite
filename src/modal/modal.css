@@ -11,6 +11,11 @@
   background: rgba(0, 0, 0, .32);
 }
 
+/* Several elements set their own display, which would override the hidden attribute. */
+#ssl-modal [hidden] {
+  display: none !important;
+}
+
 #ssl-modal .ssl-pane {
   width: min(480px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
@@ -59,8 +64,38 @@
   color: var(--default-40);
 }
 
+#ssl-modal .ssl-theme-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 #ssl-modal .ssl-picker {
   position: relative;
+}
+
+#ssl-modal .ssl-edit-custom,
+#ssl-modal .ssl-button {
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 8px;
+  background: var(--grayscale-g2, #2e3141);
+  color: var(--default-20, #d1d2ef);
+  font: inherit;
+  cursor: pointer;
+}
+
+#ssl-modal .ssl-edit-custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+#ssl-modal .ssl-edit-custom:hover,
+#ssl-modal .ssl-button:hover {
+  border-color: rgba(255, 255, 255, .24);
 }
 
 #ssl-modal .ssl-picker-button,
@@ -123,6 +158,78 @@
   color: #fff;
 }
 
+/* Custom theme editor */
+
+#ssl-modal .ssl-editor {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ssl-modal .ssl-editor .ssl-pane {
+  width: min(380px, calc(100vw - 32px));
+}
+
+#ssl-modal .ssl-colour-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#ssl-modal input[type="text"] {
+  width: 84px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 6px;
+  background: var(--grayscale-g2, #2e3141);
+  color: var(--default-20, #d1d2ef);
+  font: inherit;
+  font-family: monospace;
+}
+
+#ssl-modal input[type="color"] {
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+#ssl-modal input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+#ssl-modal input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+
+#ssl-modal .ssl-editor-actions {
+  display: flex;
+  gap: 8px;
+  margin: 0 24px 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+#ssl-modal .ssl-button {
+  padding: 6px 14px;
+}
+
+#ssl-modal .ssl-editor-reset {
+  margin-right: auto;
+}
+
+#ssl-modal .ssl-button-primary {
+  border-color: transparent;
+  background: var(--accent-blue, #5a84fa);
+  color: #fff;
+}
+
 /* Switch */
 
 #ssl-modal input[type="checkbox"] {
@@ -139,7 +246,7 @@
   transition: background .15s;
 }
 
-#ssl-modal input::after {
+#ssl-modal input[type="checkbox"]::after {
   content: '';
   position: absolute;
   top: 2px;
@@ -151,10 +258,10 @@
   transition: transform .15s;
 }
 
-#ssl-modal input:checked {
+#ssl-modal input[type="checkbox"]:checked {
   background: var(--accent-blue, #4f7cff);
 }
 
-#ssl-modal input:checked::after {
+#ssl-modal input[type="checkbox"]:checked::after {
   transform: translateX(14px);
 }
