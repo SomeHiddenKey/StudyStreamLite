@@ -7,6 +7,7 @@ body.dark-theme,
 body.light-theme {
     --nav-bar: #0a1813;
     --default: #e3f5ea;
+    --light-default: #06100c;
     --default-20: #bdd8c9;
     --default-40: #96baa7;
     --default-60: #6f9c85;
@@ -17,12 +18,17 @@ body.light-theme {
     --accent-blue-20: #109b6c;
     --accent-blue-40: #107c58;
     --accent-blue-60: #0f5e43;
+    --accent-blue-60-dark: var(--accent-blue-60);
     --accent-blue-80: #0f3f2f;
+    --accent-blue-80-dark: var(--accent-blue-80);
     --accent-blue-90: #0f3024;
+    --accent-blue-dark: var(--accent-blue);
     --accent-blurple: #14b8a6;
+    --accent-blurple-rgb: 20, 184, 166;
     --accent-blurple-20: #139a8a;
     --accent-blurple-40: #127c6e;
     --accent-blurple-60: #115d52;
+    --accent-blurple-60-dark: var(--accent-blurple-60);
     --accent-blurple-80: #103f36;
     --accent-blurple-90: #103028;
     --accent-blurple-95: #0f2921;
@@ -30,6 +36,7 @@ body.light-theme {
     --accent-gradient-20: linear-gradient(132deg, var(--accent-blue-20) 0%, var(--accent-blurple-20) 100%);
     --accent-gradient-40: linear-gradient(132deg, var(--accent-blue-40) 0%, var(--accent-blurple-40) 100%);
     --accent-gradient-60: linear-gradient(132deg, var(--accent-blue-60) 0%, var(--accent-blurple-60) 100%);
+    --accent-gradient-60-dark: linear-gradient(132deg, var(--accent-blue-60-dark) 0%, var(--accent-blurple-60-dark) 100%);
     --accent-gradient-80: linear-gradient(132deg, var(--accent-blue-80) 0%, var(--accent-blurple-80) 100%);
     --accent-gradient-90: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-90) 100%);
     --accent-gradient-95: linear-gradient(132deg, var(--accent-blue-90) 0%, var(--accent-blurple-95) 100%);
