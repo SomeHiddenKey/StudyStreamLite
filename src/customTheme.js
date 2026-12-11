@@ -119,6 +119,8 @@ const SslCustomTheme = (() => {
       `--grayscale-g2: ${g2};`,
       `--grayscale-g3: ${g3};`,
       `--grayscale-g4: ${g4};`,
+      '--room-dark: var(--grayscale-g4) !important;',
+      '--room-light: var(--grayscale-g4) !important;',
       `--positive: ${positive};`,
       ...shades('positive', positive, bg, [20, 40, 60, 80]),
       `--library-rgb: ${triplet(library)};`,
@@ -136,13 +138,15 @@ const SslCustomTheme = (() => {
       ...unchanged,
     ];
 
-    // Same selectors and room-box fix as the theme files, plus the page background. Its
+    // Same selectors, inline room-colour override and room-box fix as the theme files, plus the page background. Its
     // :not(#ssl-none) matches every .body but counts as an id, so it outranks the site's own
     // !important rules on .body.
     return `body,\nbody.dark-theme,\nbody.light-theme {\n${vars.map((v) => `    ${v}`).join('\n')}\n}\n\n`
       + 'body:not(#ssl-none) {\n'
       + `    background-color: ${backgroundFrom} !important;\n`
       + `    background-image: linear-gradient(${backgroundAngle}deg, ${backgroundFrom}, ${backgroundTo}) !important;\n}\n\n`
+      + '[style*="--room-dark"],\n[style*="--room-light"] {\n'
+      + '    --room-dark: var(--grayscale-g4) !important;\n    --room-light: var(--grayscale-g4) !important;\n}\n\n'
       + 'ss-room-box {\n    background-color: var(--alt-60) !important;\n}\n';
   }
 

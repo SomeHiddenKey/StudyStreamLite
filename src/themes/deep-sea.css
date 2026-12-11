@@ -53,6 +53,8 @@ body.light-theme {
     --grayscale-g2: #0a2236;
     --grayscale-g3: #0e2b43;
     --grayscale-g4: #133552;
+    --room-dark: var(--grayscale-g4) !important;
+    --room-light: var(--grayscale-g4) !important;
     --positive: #5cf2a0;
     --positive-20: #4ecc88;
     --positive-40: #3fa36f;
@@ -103,6 +105,14 @@ body:not(#ssl-none) {
     background-color: #020a14 !important;
     background-image: linear-gradient(180deg, #0b2c44 0%, #04121f 50%, #01060c 100%) !important;
     background-attachment: fixed !important;
+}
+
+/* The site sets the room colours inline on each room element, which beats values inherited from
+   body. An !important declaration on the element itself beats a normal inline style. */
+[style*="--room-dark"],
+[style*="--room-light"] {
+    --room-dark: var(--grayscale-g4) !important;
+    --room-light: var(--grayscale-g4) !important;
 }
 
 ss-room-box {

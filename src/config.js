@@ -156,7 +156,6 @@ const SSL_CONFIG = {
     // Markup of the button, inserted as-is (no wrapper) so the site's own styles apply.
     // Angular scopes component CSS via the _ngcontent-* attribute; copy it from a sibling
     // button. Its suffix can change when the site deploys a new version.
-    html: `<button _ngcontent-ng-c798882135="" type="button" title="StudyStream Lite"
-             class="top-menu-item top-menu-button"></button>`,
+    html: `<button _ngcontent-ng-c3594284540="" mattooltip="StudyStream Lite" mattooltipshowdelay="300" class="mat-mdc-tooltip-trigger top-menu-item top-menu-button" aria-describedby="cdk-describedby-message-ng-1-13" cdk-describedby-host="ng-1"></button>`,
   },
 };

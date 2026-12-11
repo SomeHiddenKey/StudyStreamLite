@@ -4,20 +4,7 @@ A small browser extension for [app.studystream.live](https://app.studystream.liv
 
 ## Setup
 
-The extension isn't on the Chrome Web Store. You load it straight from this folder:
-
-1. Get the files:
-   - **Not a developer?** On this GitHub page, click the green **Code** button, then **Download ZIP**, and unzip it somewhere you'll keep it. Don't delete the folder afterwards: the browser loads the extension from it.
-   - **Developer?** Clone the repository:
-     ```sh
-     git clone https://github.com/SomeHiddenKey/StudyStreamLite.git
-     ```
-2. Open `chrome://extensions` (in Edge: `edge://extensions`).
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select this folder (the one with `manifest.json` in it).
-5. Open or reload [app.studystream.live](https://app.studystream.live).
-
-To update later, pull the latest changes (or download a fresh ZIP and replace the folder's contents), then click the reload icon on the extension's card in `chrome://extensions`.
+The extension is on the Chrome Web Store, check it out at https://chromewebstore.google.com/detail/tweaks-for-studystream/clipfggpcifojlopcolglfbkglbmlngh
 
 ## Usage
 
