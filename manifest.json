@@ -13,7 +13,7 @@
   "content_scripts": [
     {
       "matches": ["https://app.studystream.live/*"],
-      "js": ["src/config.js", "src/customTheme.js", "src/toggles.js", "src/modal/modal.js", "src/button.js", "src/main.js"],
+      "js": ["src/config.js", "src/customTheme.js", "src/toggles.js", "src/modal/modal.js", "src/button.js", "src/savedFilter.js", "src/main.js"],
       "css": ["src/modal/modal.css"],
       "run_at": "document_start"
     }

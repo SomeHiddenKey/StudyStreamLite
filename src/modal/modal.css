@@ -280,3 +280,15 @@
 #ssl-modal input[type="checkbox"]:checked::after {
   transform: translateX(14px);
 }
+
+/* Result line under the site's own "Filtering and sorting" footer (src/savedFilter.js). */
+ss-focus-room-filter-modal mat-dialog-actions:has(> .ssl-saved-filter-notice:not(:empty)) {
+  flex-wrap: wrap;
+}
+
+ss-focus-room-filter-modal .ssl-saved-filter-notice:not(:empty) {
+  flex-basis: 100%;
+  margin-top: .5rem;
+  font-size: .85em;
+  opacity: .8;
+}
