@@ -1,6 +1,7 @@
 .vscode/
 .idea/
-.claude/
+.claude/*
+!.claude/skills/
 .github/
 dist/
 *.zip
