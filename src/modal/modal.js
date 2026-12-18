@@ -14,6 +14,7 @@ const SslModal = (() => {
     tpl.innerHTML = html;
     const sectionTpl = tpl.content.querySelector('.ssl-section-template');
     const toggleTpl = tpl.content.querySelector('.ssl-toggle-template');
+    const actionsTpl = tpl.content.querySelector('.ssl-actions-template');
     const fieldTpls = {
       colour: tpl.content.querySelector('.ssl-colour-template'),
       angle: tpl.content.querySelector('.ssl-angle-template'),
@@ -25,6 +26,7 @@ const SslModal = (() => {
     };
     sectionTpl.remove();
     toggleTpl.remove();
+    actionsTpl.remove();
     for (const fieldTpl of Object.values(fieldTpls)) fieldTpl.remove();
     for (const changelogTpl of Object.values(changelogTpls)) changelogTpl.remove();
 
@@ -40,6 +42,7 @@ const SslModal = (() => {
       }
       content.append(section);
     }
+    content.lastElementChild.append(actionsTpl.content.firstElementChild.cloneNode(true));
 
     buildPicker(tpl.content.querySelector('.ssl-theme'));
     settingsPane = tpl.content.querySelector('.ssl-pane');
@@ -48,6 +51,8 @@ const SslModal = (() => {
     changelog = tpl.content.querySelector('.ssl-changelog');
     buildChangelog(changelogTpls, versions);
     tpl.content.querySelector('.ssl-whats-new').addEventListener('click', openChangelog);
+    tpl.content.querySelector('.ssl-select-all').addEventListener('click', () => setAll(true));
+    tpl.content.querySelector('.ssl-unselect-all').addEventListener('click', () => setAll(false));
 
     modal.append(tpl.content);
     settingsPane.querySelector('.close-modal').addEventListener('click', close);
@@ -281,6 +286,11 @@ const SslModal = (() => {
     for (const option of modal.querySelectorAll('.ssl-picker-list li')) {
       option.setAttribute('aria-selected', option.dataset.theme === theme);
     }
+  }
+
+  function setAll(value) {
+    SslToggles.setAll(value);
+    syncSwitches();
   }
 
   function syncSwitches() {

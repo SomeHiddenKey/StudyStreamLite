@@ -158,17 +158,20 @@
   color: #fff;
 }
 
-/* "What's new" button, under the theme picker. */
+/* Select all, Unselect all, What's new and Credits, under the last section's toggles. */
 
-#ssl-modal .ssl-footer {
+#ssl-modal .ssl-actions {
   display: flex;
-  justify-content: flex-end;
-  margin: -12px 24px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: .75rem;
+  padding: 0 4px;
 }
 
-#ssl-modal .ssl-button.ssl-whats-new {
+#ssl-modal .ssl-actions .ssl-button {
   padding: 4px 10px;
   font-size: .85em;
+  text-decoration: none;
 }
 
 /* Changelog, over the settings like the editor. */

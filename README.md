@@ -22,7 +22,7 @@ Choose your favourite theme if you want to give things an extra touch of colour.
 
 Close the menu with the **×**, by clicking outside it, or with <kbd>Esc</kbd>.
 
-**What's new** at the bottom of the menu lists the changes in every version. When an update brings new features or fixes (a new major or minor version, not a patch), a dot appears on the eye icon and the changelog opens the next time you click it.
+Under **Other**, **Select all** and **Unselect all** turn every switch on or off at once, and **Credits** opens the author's StudyStream profile. **What's new** lists the changes in every version. When an update brings new features or fixes (a new major or minor version, not a patch), a dot appears on the eye icon and the changelog opens the next time you click it.
 
 Your choices are saved and synced through your browser account, so they stay the same across tabs, reloads and devices where you're signed in.
 
@@ -56,6 +56,7 @@ While a button is working, it shows a spinner and both buttons are disabled. The
 ### 1.5.0
 
 - Added a "What's new" changelog to the menu, with a dot on the eye icon when an update has changes you haven't seen yet
+- Added "Select all", "Unselect all" and "Credits" buttons under "Other"
 
 ## Feature requests
 

@@ -89,6 +89,13 @@ const SslToggles = (() => {
       save();
     },
 
+    // One save for all switches, rather than a chrome.storage.sync write per switch.
+    setAll(value) {
+      for (const t of all) state[t.id] = value;
+      render();
+      save();
+    },
+
     getTheme: () => state.theme,
 
     // Applies a theme without saving it, so scrolling through the picker doesn't hit

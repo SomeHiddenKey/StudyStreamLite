@@ -37,9 +37,6 @@
             </div>
           </div>
         </div>
-        <div class="ssl-footer">
-          <button type="button" class="ssl-button ssl-whats-new">What's new</button>
-        </div>
       </div>
     </div>
   </mat-dialog-container>
@@ -95,6 +92,17 @@
 <!-- One per section in the config's `toggles`. -->
 <template class="ssl-section-template">
   <div class="ssl-section"><h4></h4></div>
+</template>
+
+<!-- Under the toggles of the last section ("Other"). -->
+<template class="ssl-actions-template">
+  <div class="ssl-actions">
+    <button type="button" class="ssl-button ssl-select-all">Select all</button>
+    <button type="button" class="ssl-button ssl-unselect-all">Unselect all</button>
+    <button type="button" class="ssl-button ssl-whats-new">What's new</button>
+    <a class="ssl-button" href="https://app.studystream.live/profile/caa42dc5-bc60-43a5-af50-7c0bbfe3fba1"
+        target="_blank" rel="noopener">Credits</a>
+  </div>
 </template>
 
 <!-- One per toggle. -->
