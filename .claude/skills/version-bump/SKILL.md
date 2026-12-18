@@ -27,14 +27,16 @@ Only a major or minor bump shows the unread dot on the settings button and opens
 
 Show the user the new version and the drafted entry, and wait for a confirmation or changes before editing anything:
 
+- `text` is optional free-form text shown above the lists, e.g. a short note to users; `""` when there is none. Line breaks are kept.
 - `features` and `fixes` are arrays of strings, one bullet each. An empty array is fine: the dialog hides a section without entries.
 - Write for users of the extension, one short sentence per bullet, in the style of the existing entries ("New themes: …", "Status reactions stay visible while expanded.").
 
 ## 4. Apply
 
-1. `src/changelog.json`: add the version as the **first** key, with both arrays, keeping the 2-space indentation:
+1. `src/changelog.json`: add the version as the **first** key, with all three fields, keeping the 2-space indentation:
    ```json
    "1.6.0": {
+     "text": "",
      "features": ["…"],
      "fixes": []
    },

@@ -136,8 +136,8 @@ const SSL_CONFIG = {
 
   // Themes offered in the dialog's dropdown: file names (without .css) in src/themes/.
   // "Default" and "Custom" (built from your own colours, see src/customTheme.js) are always offered.
-  // Ordered around the colour wheel: the black night themes, then green to blue, purple, pink and orange.
-  themes: ['midnight', 'obsidian', 'emerald', 'aurora', 'rose-pine', 'deep-sea', 'catppuccin-mocha', 'solarized', 'nord', 'nebula', 'darkcula', 'monokai-pro', 'cyberpunk', 'gruvbox', 'lofi-cafe'],
+  // Ordered around the colour wheel: the black night themes, then green to blue, purple, pink, red and orange.
+  themes: ['midnight', 'obsidian', 'emerald', 'aurora', 'rose-pine', 'deep-sea', 'catppuccin-mocha', 'solarized', 'nord', 'nebula', 'darkcula', 'monokai-pro', 'cyberpunk', 'candy-cane', 'gruvbox', 'lofi-cafe'],
 
   // Where the settings button goes.
   button: {

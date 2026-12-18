@@ -1,28 +1,27 @@
 {
-  "1.5.0": {
+  "1.4.0": {
+    "text": "Happy holidays! 🎄 Whether you're squeezing in one last study session before the break or keeping your streak alive between the festivities, here's a little gift: a Candy Cane theme, and a way to see what's new from now on. Enjoy the break, you've earned it.",
     "features": [
+      "Save the room filter from StudyStream's \"Filtering and sorting\" dialog and apply it again with one click.",
       "A \"What's new\" dialog listing the changes in every version, opened from its button under \"Other\" in the settings.",
       "A dot on the settings button when a new version has changes you haven't seen yet; clicking it opens the changelog.",
       "\"Select all\" and \"Unselect all\" buttons to turn every switch on or off at once.",
-      "A \"Credits\" button linking to the author's StudyStream profile."
-    ],
-    "fixes": []
-  },
-  "1.4.0": {
-    "features": [
-      "Save the room filter from StudyStream's \"Filtering and sorting\" dialog and apply it again with one click."
+      "A \"Credits\" button linking to the author's StudyStream profile.",
+      "A festive Candy Cane theme: peppermint red, pine green and a faint candy-cane stripe."
     ],
     "fixes": [
       "Line breaks in profile \"about me\" texts are kept."
     ]
   },
   "1.3.1": {
+    "text": "",
     "features": [],
     "fixes": [
       "Themes and the settings button work again after StudyStream's latest site update."
     ]
   },
   "1.3.0": {
+    "text": "",
     "features": [
       "Custom theme: pick seven base colours in an editor with live preview.",
       "New themes: Aurora, Cyberpunk, Deep Sea, Lofi Cafe and Nebula."
@@ -34,6 +33,7 @@
     ]
   },
   "1.2.0": {
+    "text": "",
     "features": [
       "Theme picker with Darcula, Catppuccin Mocha, Emerald, Gruvbox, Midnight, Monokai Pro, Nord, Obsidian, Rose Pine and Solarized.",
       "Arrow keys preview themes while the picker is open."
@@ -43,6 +43,7 @@
     ]
   },
   "1.1.0": {
+    "text": "",
     "features": [
       "Settings dialog restyled to match StudyStream's own popups.",
       "New extension icon."
@@ -50,6 +51,7 @@
     "fixes": []
   },
   "1.0.4": {
+    "text": "",
     "features": [
       "First release: hide parts of StudyStream with in-page toggles."
     ],

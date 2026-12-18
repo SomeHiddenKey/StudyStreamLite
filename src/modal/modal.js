@@ -22,6 +22,7 @@ const SslModal = (() => {
     };
     const changelogTpls = {
       version: tpl.content.querySelector('.ssl-version-template'),
+      text: tpl.content.querySelector('.ssl-version-text-template'),
       changes: tpl.content.querySelector('.ssl-changes-template'),
     };
     sectionTpl.remove();
@@ -234,12 +235,18 @@ const SslModal = (() => {
     else SslToggles.previewCustom(coloursBefore);
   }
 
-  // One block per version. A list's key is its title ('fixes' -> 'Fixes'); empty lists are left out.
+  // One block per version: its optional `text`, then its lists. A list's key is its title
+  // ('fixes' -> 'Fixes'); empty lists are left out.
   function buildChangelog(templates, versions) {
     const content = changelog.querySelector('.ssl-versions');
-    for (const [version, lists] of versions) {
+    for (const [version, { text, ...lists }] of versions) {
       const block = templates.version.content.firstElementChild.cloneNode(true);
       block.querySelector('h3').textContent = version;
+      if (text) {
+        const paragraph = templates.text.content.firstElementChild.cloneNode(true);
+        paragraph.textContent = text;
+        block.append(paragraph);
+      }
       for (const [title, entries] of Object.entries(lists)) {
         if (!entries?.length) continue;
         const changes = templates.changes.content.firstElementChild.cloneNode(true);

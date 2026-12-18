@@ -53,10 +53,9 @@ While a button is working, it shows a spinner and both buttons are disabled. The
 
 - Added Save filter and Apply saved filter buttons to StudyStream's "Filtering and sorting" menu, to keep one room filter and restore it in a click
 - Profile "about me" texts now keep their line breaks
-### 1.5.0
-
 - Added a "What's new" changelog to the menu, with a dot on the eye icon when an update has changes you haven't seen yet
 - Added "Select all", "Unselect all" and "Credits" buttons under "Other"
+- Added a festive Candy Cane theme
 
 ## Feature requests
 

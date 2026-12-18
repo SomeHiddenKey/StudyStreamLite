@@ -25,7 +25,7 @@ From `description` in `manifest.json`, at most 132 characters:
 >
 > • Hide distractions: the chat bubble, homescreen surveys, the Spotify tile, streak badges, boosts, goals, pin reasons, status reactions and more.
 > • Highlight what matters: encouragement and toast messages, and unread badges.
-> • Themes: 15 built-in colour themes, from calm night themes (Midnight, Obsidian) to atmospheric ones (Aurora, Deep Sea, Nebula, Cyberpunk, Lo-fi Cafe), plus a Custom theme you build from your own colours with a live preview.
+> • Themes: 16 built-in colour themes, from calm night themes (Midnight, Obsidian) to atmospheric ones (Aurora, Deep Sea, Nebula, Cyberpunk, Lo-fi Cafe, a festive Candy Cane), plus a Custom theme you build from your own colours with a live preview.
 >
 > Changes apply instantly, no reload needed. Your choices are saved and synced through your browser account, so they're the same in every tab and on every device where you're signed in.
 >
