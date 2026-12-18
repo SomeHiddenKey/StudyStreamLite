@@ -1,10 +1,9 @@
 {
   "1.4.0": {
-    "text": "Happy holidays! 🎄 Whether you're squeezing in one last study session before the break or keeping your streak alive between the festivities, here's a little gift: a Candy Cane theme, and a way to see what's new from now on. Enjoy the break, you've earned it.",
+    "text": "Happy holidays! 🎄 I know many are busy between exams, the last meetings at work and getting gifts for Christmas. I see you all working so hard, keep up the amazing work! In return, I added a few new features, a festive theme \"Candy Cane\" and some quality-of-life improvements.",
     "features": [
       "Save the room filter from StudyStream's \"Filtering and sorting\" dialog and apply it again with one click.",
       "A \"What's new\" dialog listing the changes in every version, opened from its button under \"Other\" in the settings.",
-      "A dot on the settings button when a new version has changes you haven't seen yet; clicking it opens the changelog.",
       "\"Select all\" and \"Unselect all\" buttons to turn every switch on or off at once.",
       "A \"Credits\" button linking to the author's StudyStream profile.",
       "A festive Candy Cane theme in peppermint red and pine green."
