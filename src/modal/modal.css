@@ -158,6 +158,53 @@
   color: #fff;
 }
 
+/* "What's new" button, under the theme picker. */
+
+#ssl-modal .ssl-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin: -12px 24px 16px;
+}
+
+#ssl-modal .ssl-whats-new {
+  padding: 4px 10px;
+  font-size: .85em;
+}
+
+/* Changelog, over the settings like the editor. */
+
+#ssl-modal .ssl-changelog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ssl-modal .ssl-version + .ssl-version {
+  margin-top: 1rem;
+  padding-top: .5rem;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+#ssl-modal .ssl-version h3 {
+  margin: .5rem 0 0;
+}
+
+#ssl-modal .ssl-changes h4 {
+  margin: .5rem 0 .25rem;
+}
+
+#ssl-modal .ssl-changes ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--default-40);
+}
+
+#ssl-modal .ssl-changes li + li {
+  margin-top: .25rem;
+}
+
 /* Custom theme editor */
 
 #ssl-modal .ssl-editor {
@@ -243,6 +290,28 @@
   border-color: transparent;
   background: var(--accent-blue, #5a84fa);
   color: #fff;
+}
+
+/* Unread changelog dot on the settings button (src/button.js). The button's own inline styles
+   win when it floats (position: fixed). */
+
+#ssl-button {
+  position: relative;
+}
+
+#ssl-button .ssl-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-red, #f04747);
+  pointer-events: none;
+}
+
+#ssl-button .ssl-badge[hidden] {
+  display: none;
 }
 
 /* Switch */

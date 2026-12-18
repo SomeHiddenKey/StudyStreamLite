@@ -37,9 +37,35 @@
             </div>
           </div>
         </div>
+        <div class="ssl-footer">
+          <button type="button" class="ssl-button ssl-whats-new">What's new</button>
+        </div>
       </div>
     </div>
   </mat-dialog-container>
+</div>
+
+<!-- Changelog: a second dialog over the settings, like the editor below, filled from changelog.json. -->
+<div class="ssl-changelog" hidden>
+  <div class="ssl-pane">
+    <mat-dialog-container tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ssl-changelog-title"
+        class="mat-mdc-dialog-container mdc-dialog cdk-dialog-container mdc-dialog--open"
+        style="--mat-dialog-transition-duration: 150ms;">
+      <div class="mat-mdc-dialog-inner-container mdc-dialog__container">
+        <div class="mat-mdc-dialog-surface mdc-dialog__surface">
+          <div _ngcontent-ng-c767779874 class="mat-header">
+            <h2 _ngcontent-ng-c767779874 class="mat-mdc-dialog-title mdc-dialog__title" id="ssl-changelog-title">What's new</h2>
+            <button _ngcontent-ng-c767779874 class="close-modal ssl-changelog-close" type="button" aria-label="Close">
+              <ss-icon _ngcontent-ng-c767779874 _nghost-ng-c372366824 iconname="dismiss" color="default-20" style="font-size: 20px;">
+                <i _ngcontent-ng-c372366824 class="default-20 icon-ic_fluent_dismiss_20_filled"></i>
+              </ss-icon>
+            </button>
+          </div>
+          <mat-dialog-content _ngcontent-ng-c767779874 class="mat-mdc-dialog-content mdc-dialog__content ssl-versions"></mat-dialog-content>
+        </div>
+      </div>
+    </mat-dialog-container>
+  </div>
 </div>
 
 <!-- Custom theme editor: a second dialog over the settings. Its backdrop is transparent so the
@@ -89,4 +115,14 @@
 <!-- One heading per group of fields. -->
 <template class="ssl-group-template">
   <h4></h4>
+</template>
+
+<!-- One per version in changelog.json, newest first. -->
+<template class="ssl-version-template">
+  <div class="ssl-version"><h3></h3></div>
+</template>
+
+<!-- One per non-empty list of a version (features, fixes, ...): its title and one bullet per entry. -->
+<template class="ssl-changes-template">
+  <div class="ssl-changes"><h4></h4><ul></ul></div>
 </template>

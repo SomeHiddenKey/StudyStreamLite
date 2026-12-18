@@ -22,6 +22,8 @@ Choose your favourite theme if you want to give things an extra touch of colour.
 
 Close the menu with the **×**, by clicking outside it, or with <kbd>Esc</kbd>.
 
+**What's new** at the bottom of the menu lists the changes in every version. When an update brings new features or fixes (a new major or minor version, not a patch), a dot appears on the eye icon and the changelog opens the next time you click it.
+
 Your choices are saved and synced through your browser account, so they stay the same across tabs, reloads and devices where you're signed in.
 
 ### Saved room filter
@@ -51,6 +53,9 @@ While a button is working, it shows a spinner and both buttons are disabled. The
 
 - Added Save filter and Apply saved filter buttons to StudyStream's "Filtering and sorting" menu, to keep one room filter and restore it in a click
 - Profile "about me" texts now keep their line breaks
+### 1.5.0
+
+- Added a "What's new" changelog to the menu, with a dot on the eye icon when an update has changes you haven't seen yet
 
 ## Feature requests
 
