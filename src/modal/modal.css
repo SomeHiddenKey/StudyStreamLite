@@ -280,3 +280,38 @@
 #ssl-modal input[type="checkbox"]:checked::after {
   transform: translateX(14px);
 }
+
+/* Save / apply buttons under the toggles of the site's own "Filtering and sorting" modal
+   (src/savedFilter.js): one full-width row, the two buttons sharing it equally. */
+ss-focus-room-filter-modal .ssl-saved-filter {
+  display: flex;
+  margin-top: 1rem;
+  gap: .75rem;
+}
+
+ss-focus-room-filter-modal .ssl-saved-filter > ss-button {
+  flex: 1;
+  min-width: 0;
+}
+
+ss-focus-room-filter-modal .ssl-saved-filter button {
+  width: 100% !important;
+  white-space: nowrap;
+}
+
+/* Shown in the clicked button while it saves or applies the filter. */
+ss-focus-room-filter-modal .ssl-spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: .5em;
+  vertical-align: -.15em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ssl-spin .7s linear infinite;
+}
+
+@keyframes ssl-spin {
+  to { transform: rotate(360deg); }
+}

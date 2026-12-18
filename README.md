@@ -38,6 +38,9 @@ Your choices are saved and synced through your browser account, so they stay the
 - Added custom style picker
 - Added 5 extra special build-in themes
 - fixed certian missing colour overwrites for the themes
+### 1.4.0
+
+- Added Save filter and Apply saved filter buttons to StudyStream's "Filtering and sorting" menu
 
 ## Feature requests
 
