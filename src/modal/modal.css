@@ -166,7 +166,7 @@
   margin: -12px 24px 16px;
 }
 
-#ssl-modal .ssl-whats-new {
+#ssl-modal .ssl-button.ssl-whats-new {
   padding: 4px 10px;
   font-size: .85em;
 }
