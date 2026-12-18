@@ -281,13 +281,28 @@
   transform: translateX(14px);
 }
 
-/* Result line under the site's own "Filtering and sorting" footer (src/savedFilter.js). */
-ss-focus-room-filter-modal mat-dialog-actions:has(> .ssl-saved-filter-notice:not(:empty)) {
-  flex-wrap: wrap;
+/* Save / apply buttons under the toggles of the site's own "Filtering and sorting" modal
+   (src/savedFilter.js): one full-width row, the two buttons sharing it equally. */
+ss-focus-room-filter-modal .ssl-saved-filter {
+  margin-top: 1rem;
+}
+
+ss-focus-room-filter-modal .ssl-saved-filter-buttons {
+  display: flex;
+  gap: .75rem;
+}
+
+ss-focus-room-filter-modal .ssl-saved-filter-buttons > ss-button {
+  flex: 1;
+  min-width: 0;
+}
+
+ss-focus-room-filter-modal .ssl-saved-filter-buttons button {
+  width: 100% !important;
+  white-space: nowrap;
 }
 
 ss-focus-room-filter-modal .ssl-saved-filter-notice:not(:empty) {
-  flex-basis: 100%;
   margin-top: .5rem;
   font-size: .85em;
   opacity: .8;

@@ -190,18 +190,24 @@ const SslSavedFilter = (() => {
     }
   }
 
-  function syncButtons() {
-    for (const btn of document.querySelectorAll(`[${MARKER}] button`)) {
+  function syncButtons(root = document) {
+    for (const btn of root.querySelectorAll(`[${MARKER}] button`)) {
       btn.disabled = busy || (btn.dataset.action === 'apply' && !saved);
     }
   }
 
-  // A copy of the site's Clear button, so Angular's scoped styles apply to it as well.
+  // A copy of the site's Clear button, so Angular's scoped styles apply to it as well. Its icon is
+  // dropped and only the "Clear" text is replaced, so the label keeps the site's font styles.
   function makeButton(clear, label, action) {
     const host = clear.cloneNode(true);
     host.setAttribute(MARKER, action);
     const btn = host.querySelector('button');
-    btn.textContent = label;
+    for (const icon of btn.querySelectorAll('ss-icon, i, svg')) icon.remove();
+    const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT);
+    let text;
+    while ((text = walker.nextNode()) && !text.nodeValue.trim());
+    if (text) text.nodeValue = label;
+    else btn.textContent = label;
     btn.type = 'button';
     btn.dataset.action = action;
     btn.addEventListener('click', (e) => {
@@ -212,21 +218,36 @@ const SslSavedFilter = (() => {
     return host;
   }
 
+  function makeSection(clear) {
+    const section = document.createElement('div');
+    section.className = 'ssl-saved-filter';
+    const buttons = document.createElement('div');
+    buttons.className = 'ssl-saved-filter-buttons';
+    buttons.append(makeButton(clear, 'Save filter', 'save'), makeButton(clear, 'Apply saved filter', 'apply'));
+    const notice = document.createElement('div');
+    notice.className = 'ssl-saved-filter-notice';
+    notice.setAttribute('role', 'status');
+    section.append(buttons, notice);
+    return section;
+  }
+
   // Called on every DOM change. The modal is created when it opens and destroyed when it closes.
+  // The buttons go right under the last toggle; conditional toggles can appear after them later,
+  // so they move along.
   function place() {
     const modal = findModal();
-    const wrapper = modal?.querySelector('mat-dialog-actions .buttons-wrapper');
-    if (!wrapper || wrapper.querySelector(`[${MARKER}]`)) return;
-    const clear = [...wrapper.querySelectorAll('ss-button')].find((b) => b.querySelector('button.secondary'));
-    if (!clear) return;
-    wrapper.prepend(makeButton(clear, 'Save filter', 'save'), makeButton(clear, 'Apply saved filter', 'apply'));
-    if (!modal.querySelector('.ssl-saved-filter-notice')) {
-      const notice = document.createElement('div');
-      notice.className = 'ssl-saved-filter-notice';
-      notice.setAttribute('role', 'status');
-      wrapper.after(notice);
+    if (!modal) return;
+    const wrappers = modal.querySelectorAll('.toggle-wrapper');
+    const last = wrappers[wrappers.length - 1];
+    if (!last) return;
+    let section = modal.querySelector('.ssl-saved-filter');
+    if (!section) {
+      const clear = [...modal.querySelectorAll('mat-dialog-actions ss-button')].find((b) => b.querySelector('button.secondary'));
+      if (!clear) return;
+      section = makeSection(clear);
+      syncButtons(section);
     }
-    syncButtons();
+    if (last.nextElementSibling !== section) last.after(section);
   }
 
   return { place };
