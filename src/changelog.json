@@ -1,0 +1,59 @@
+{
+  "1.4.0": {
+    "text": "Happy holidays! 🎄 I know many are busy between exams, the last meetings at work and getting gifts for Christmas. I see you all working so hard, keep up the amazing work! In return, I added a few new features, a festive theme \"Candy Cane\" and some quality-of-life improvements.",
+    "features": [
+      "Save the room filter from StudyStream's \"Filtering and sorting\" dialog and apply it again with one click.",
+      "A \"What's new\" dialog listing the changes in every version, opened from its button under \"Other\" in the settings.",
+      "\"Select all\" and \"Unselect all\" buttons to turn every switch on or off at once.",
+      "A \"Credits\" button linking to the author's StudyStream profile.",
+      "A festive Candy Cane theme in peppermint red and pine green."
+    ],
+    "fixes": [
+      "Line breaks in profile \"about me\" texts are kept."
+    ]
+  },
+  "1.3.1": {
+    "text": "",
+    "features": [],
+    "fixes": [
+      "Themes and the settings button work again after StudyStream's latest site update."
+    ]
+  },
+  "1.3.0": {
+    "text": "",
+    "features": [
+      "Custom theme: pick seven base colours in an editor with live preview.",
+      "New themes: Aurora, Cyberpunk, Deep Sea, Lofi Cafe and Nebula."
+    ],
+    "fixes": [
+      "Better contrast and refreshed colours in the existing themes.",
+      "Themes now also recolour the accents and light text that stayed blue.",
+      "Status reactions stay visible while expanded."
+    ]
+  },
+  "1.2.0": {
+    "text": "",
+    "features": [
+      "Theme picker with Darcula, Catppuccin Mocha, Emerald, Gruvbox, Midnight, Monokai Pro, Nord, Obsidian, Rose Pine and Solarized.",
+      "Arrow keys preview themes while the picker is open."
+    ],
+    "fixes": [
+      "A colour variable missing from every theme."
+    ]
+  },
+  "1.1.0": {
+    "text": "",
+    "features": [
+      "Settings dialog restyled to match StudyStream's own popups.",
+      "New extension icon."
+    ],
+    "fixes": []
+  },
+  "1.0.4": {
+    "text": "",
+    "features": [
+      "First release: hide parts of StudyStream with in-page toggles."
+    ],
+    "fixes": []
+  }
+}

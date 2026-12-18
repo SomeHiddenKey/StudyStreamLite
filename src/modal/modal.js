@@ -2,25 +2,34 @@
 const SslModal = (() => {
   const modal = document.createElement('div');
   modal.id = 'ssl-modal';
-  let settingsPane, editor;
+  let settingsPane, editor, changelog;
 
-  const loaded = fetch(chrome.runtime.getURL('src/modal/modal.html'))
-    .then((res) => res.text())
-    .then(build);
+  const loaded = Promise.all([
+    fetch(chrome.runtime.getURL('src/modal/modal.html')).then((res) => res.text()),
+    SslChangelog.versions(),
+  ]).then(([html, versions]) => build(html, versions));
 
-  function build(html) {
+  function build(html, versions) {
     const tpl = document.createElement('template');
     tpl.innerHTML = html;
     const sectionTpl = tpl.content.querySelector('.ssl-section-template');
     const toggleTpl = tpl.content.querySelector('.ssl-toggle-template');
+    const actionsTpl = tpl.content.querySelector('.ssl-actions-template');
     const fieldTpls = {
       colour: tpl.content.querySelector('.ssl-colour-template'),
       angle: tpl.content.querySelector('.ssl-angle-template'),
       group: tpl.content.querySelector('.ssl-group-template'),
     };
+    const changelogTpls = {
+      version: tpl.content.querySelector('.ssl-version-template'),
+      text: tpl.content.querySelector('.ssl-version-text-template'),
+      changes: tpl.content.querySelector('.ssl-changes-template'),
+    };
     sectionTpl.remove();
     toggleTpl.remove();
+    actionsTpl.remove();
     for (const fieldTpl of Object.values(fieldTpls)) fieldTpl.remove();
+    for (const changelogTpl of Object.values(changelogTpls)) changelogTpl.remove();
 
     const content = tpl.content.querySelector('mat-dialog-content');
     for (const [title, items] of Object.entries(SSL_CONFIG.toggles)) {
@@ -34,14 +43,20 @@ const SslModal = (() => {
       }
       content.append(section);
     }
+    content.lastElementChild.append(actionsTpl.content.firstElementChild.cloneNode(true));
 
     buildPicker(tpl.content.querySelector('.ssl-theme'));
     settingsPane = tpl.content.querySelector('.ssl-pane');
     editor = tpl.content.querySelector('.ssl-editor');
     buildEditor(fieldTpls);
+    changelog = tpl.content.querySelector('.ssl-changelog');
+    buildChangelog(changelogTpls, versions);
+    tpl.content.querySelector('.ssl-whats-new').addEventListener('click', openChangelog);
+    tpl.content.querySelector('.ssl-select-all').addEventListener('click', () => setAll(true));
+    tpl.content.querySelector('.ssl-unselect-all').addEventListener('click', () => setAll(false));
 
     modal.append(tpl.content);
-    modal.querySelector('.close-modal').addEventListener('click', close);
+    settingsPane.querySelector('.close-modal').addEventListener('click', close);
     syncSwitches();
   }
 
@@ -220,6 +235,55 @@ const SslModal = (() => {
     else SslToggles.previewCustom(coloursBefore);
   }
 
+  // One block per version: its optional `text`, then its lists. A list's key is its title
+  // ('fixes' -> 'Fixes'); empty lists are left out.
+  function buildChangelog(templates, versions) {
+    const content = changelog.querySelector('.ssl-versions');
+    for (const [version, { text, ...lists }] of versions) {
+      const block = templates.version.content.firstElementChild.cloneNode(true);
+      block.querySelector('h3').textContent = version;
+      if (text) {
+        const paragraph = templates.text.content.firstElementChild.cloneNode(true);
+        paragraph.textContent = text;
+        block.append(paragraph);
+      }
+      for (const [title, entries] of Object.entries(lists)) {
+        if (!entries?.length) continue;
+        const changes = templates.changes.content.firstElementChild.cloneNode(true);
+        changes.querySelector('h4').textContent = title[0].toUpperCase() + title.slice(1);
+        for (const entry of entries) {
+          const item = document.createElement('li');
+          item.textContent = entry;
+          changes.querySelector('ul').append(item);
+        }
+        block.append(changes);
+      }
+      content.append(block);
+    }
+
+    changelog.addEventListener('click', (e) => {
+      if (e.target === changelog) closeChangelog();
+    });
+    changelog.querySelector('.ssl-changelog-close').addEventListener('click', closeChangelog);
+  }
+
+  // Opening the changelog, from "What's new" or on its own while unread, marks it as seen.
+  function openChangelog() {
+    closePicker();
+    settingsPane.inert = true;
+    changelog.hidden = false;
+    changelog.querySelector('.ssl-versions').scrollTop = 0;
+    changelog.querySelector('.ssl-changelog-close').focus();
+    SslChangelog.markSeen();
+  }
+
+  function closeChangelog() {
+    if (changelog.hidden) return;
+    changelog.hidden = true;
+    settingsPane.inert = false;
+    modal.querySelector('.ssl-whats-new').focus();
+  }
+
   function syncPicker() {
     const button = modal.querySelector('.ssl-picker-button');
     if (!button) return;
@@ -231,6 +295,11 @@ const SslModal = (() => {
     }
   }
 
+  function setAll(value) {
+    SslToggles.setAll(value);
+    syncSwitches();
+  }
+
   function syncSwitches() {
     for (const input of modal.querySelectorAll('input[data-id]')) input.checked = SslToggles.get(input.dataset.id);
     syncPicker();
@@ -239,11 +308,13 @@ const SslModal = (() => {
   async function open() {
     await loaded;
     document.body.appendChild(modal);
+    if (SslChangelog.isUnread()) openChangelog();
   }
 
   function close() {
     closePicker();
     closeEditor(false);
+    closeChangelog();
     modal.remove();
   }
 
@@ -255,9 +326,10 @@ const SslModal = (() => {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !modal.isConnected) return;
-    // Escape closes the editor first, then the settings.
-    if (editor.hidden) close();
-    else closeEditor(false);
+    // Escape closes the editor or the changelog first, then the settings.
+    if (!changelog.hidden) closeChangelog();
+    else if (!editor.hidden) closeEditor(false);
+    else close();
   });
   SslToggles.onChange(syncSwitches);
   // Listeners only hear other tabs' saves (and the first load), not this tab's own. When another

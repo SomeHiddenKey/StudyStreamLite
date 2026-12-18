@@ -12,6 +12,14 @@ const SslButton = (() => {
     SslModal.toggle();
   });
 
+  // A plain dot, without a count, while there's a changelog the user hasn't opened yet.
+  const badge = document.createElement('span');
+  badge.className = 'ssl-badge';
+  btn.append(badge);
+  const syncBadge = () => (badge.hidden = !SslChangelog.isUnread());
+  syncBadge();
+  SslChangelog.onChange(syncBadge);
+
   // Called on every DOM change: the site can re-render the anchor at any time.
   function place() {
     if (!button.path.test(location.pathname)) {
