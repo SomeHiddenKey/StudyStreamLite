@@ -24,6 +24,15 @@ Close the menu with the **×**, by clicking outside it, or with <kbd>Esc</kbd>.
 
 Your choices are saved and synced through your browser account, so they stay the same across tabs, reloads and devices where you're signed in.
 
+### Saved room filter
+
+StudyStream's own **Filtering and sorting** menu in a focus room gets two extra buttons under its toggles:
+
+- **Save filter** remembers what is selected right now: gender, user type, country, subject, the sort order and the toggles. Saving again replaces the previous filter.
+- **Apply saved filter** sets the menu back to that saved filter. Values the current room doesn't have, such as a country nobody is from right now, are skipped; hover over the button afterwards to see which.
+
+While a button is working, it shows a spinner and both buttons are disabled. The saved filter syncs through your browser account like your other choices.
+
 ## Changelog
 
 ### 1.1.0
@@ -40,7 +49,7 @@ Your choices are saved and synced through your browser account, so they stay the
 - fixed certian missing colour overwrites for the themes
 ### 1.4.0
 
-- Added Save filter and Apply saved filter buttons to StudyStream's "Filtering and sorting" menu
+- Added Save filter and Apply saved filter buttons to StudyStream's "Filtering and sorting" menu, to keep one room filter and restore it in a click
 
 ## Feature requests
 
