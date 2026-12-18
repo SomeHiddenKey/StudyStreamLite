@@ -1,5 +1,5 @@
 /* Candy Cane: a festive one for the holidays. Dark cocoa-plum surfaces, peppermint red to pine
-   green as the accent gradient, snow-white text, and a faint candy-cane stripe across the page.
+   green as the accent gradient, snow-white text, and a soft red and green glow on the page.
    body.dark-theme and body.light-theme match the site's own selectors, so this sheet (injected
    last) wins the tie. */
 body,
@@ -99,16 +99,12 @@ body.light-theme {
     --video-poster-background: #150e10;
 }
 
-/* Page background: faint red and white candy-cane stripes, a warm red glow in the top corner and
-   a pine-green one in the opposite one. The stripes stay subtle so text on top keeps its contrast. */
+/* Page background: a warm red glow in the top corner and a pine-green one in the opposite one. */
 body:not(#ssl-none) {
     background-color: #1a1113 !important;
     background-image:
         radial-gradient(circle at 85% 10%, rgba(224, 64, 79, .16), transparent 45%),
-        radial-gradient(circle at 10% 100%, rgba(63, 163, 107, .1), transparent 50%),
-        repeating-linear-gradient(135deg,
-            rgba(224, 64, 79, .05) 0 28px,
-            rgba(246, 236, 236, .025) 28px 56px) !important;
+        radial-gradient(circle at 10% 100%, rgba(63, 163, 107, .1), transparent 50%) !important;
     background-attachment: fixed !important;
 }
 

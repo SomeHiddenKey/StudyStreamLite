@@ -7,7 +7,7 @@
       "A dot on the settings button when a new version has changes you haven't seen yet; clicking it opens the changelog.",
       "\"Select all\" and \"Unselect all\" buttons to turn every switch on or off at once.",
       "A \"Credits\" button linking to the author's StudyStream profile.",
-      "A festive Candy Cane theme: peppermint red, pine green and a faint candy-cane stripe."
+      "A festive Candy Cane theme in peppermint red and pine green."
     ],
     "fixes": [
       "Line breaks in profile \"about me\" texts are kept."
