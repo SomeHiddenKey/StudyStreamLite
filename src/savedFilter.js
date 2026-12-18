@@ -46,27 +46,33 @@ const SslSavedFilter = (() => {
 
   const findPanel = (select) => document.getElementById(`${select.id}-panel`);
 
+  // A closing panel stays in the DOM during its leave animation, so ask the select itself.
+  const isOpen = (select) => select.getAttribute('aria-expanded') === 'true';
+
+  const isDisabled = (select) =>
+    select.getAttribute('aria-disabled') === 'true' || select.classList.contains('mat-mdc-select-disabled');
+
   async function openPanel(select) {
     select.querySelector('.mat-mdc-select-trigger').click();
-    const panel = await waitFor(() => findPanel(select));
+    const panel = await waitFor(() => isOpen(select) && findPanel(select));
     if (!panel) throw new Error(`the ${select.id} dropdown didn't open`);
     return panel;
   }
 
-  // Escape goes to the topmost overlay, which is the dropdown as long as it is open; the dialog
-  // underneath would close on a second one. Angular CDK still reads keyCode, which the
-  // KeyboardEvent constructor can't set.
+  // Escape goes to the topmost overlay, which is the dropdown only while it is open: otherwise it
+  // would close the dialog underneath. Angular CDK still reads keyCode, which the KeyboardEvent
+  // constructor can't set.
   async function closePanel(select) {
+    if (!isOpen(select)) return;
     const panel = findPanel(select);
-    if (!panel) return;
     const event = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true });
     Object.defineProperty(event, 'keyCode', { get: () => 27 });
-    panel.dispatchEvent(event);
-    if (await waitFor(() => !findPanel(select), 1000)) return;
-    // Fallback: the dropdown's transparent backdrop, never the dialog's dark one.
-    const backdrops = document.querySelectorAll('.cdk-overlay-backdrop.cdk-overlay-transparent-backdrop');
-    backdrops[backdrops.length - 1]?.click();
-    await waitFor(() => !findPanel(select), 1000);
+    (panel || select).dispatchEvent(event);
+    if (await waitFor(() => !isOpen(select), 1000)) return;
+    // Fallback: the dropdown's own backdrop, which CDK inserts right before its overlay host.
+    const backdrop = panel?.closest('.cdk-overlay-pane')?.parentElement?.previousElementSibling;
+    if (isOpen(select) && backdrop?.matches('.cdk-overlay-backdrop')) backdrop.click();
+    await waitFor(() => !isOpen(select), 1000);
   }
 
   const options = (panel) => [...panel.querySelectorAll('mat-option[role="option"]')];
@@ -85,13 +91,13 @@ const SslSavedFilter = (() => {
     const filter = { selects: {}, sort: null, toggles: {} };
     for (const name of MULTI) {
       const select = findSelect(modal, name);
-      if (!select) continue;
+      if (!select || isDisabled(select)) continue;
       const panel = await openPanel(select);
       filter.selects[name] = options(panel).filter(isSelected).map(optionLabel);
       await closePanel(select);
     }
     const sort = findSelect(modal, SORT);
-    if (sort) {
+    if (sort && !isDisabled(sort)) {
       const panel = await openPanel(sort);
       const selected = options(panel).find(isSelected);
       filter.sort = selected ? optionLabel(selected) : null;
@@ -102,19 +108,23 @@ const SslSavedFilter = (() => {
   }
 
   // Clicks one option at a time and re-reads the panel after each click: the grid, and with it
-  // the options' counts, update on every click. Returns the saved labels the room doesn't offer.
+  // the options' counts, update on every click. Each option is clicked at most once, so one that
+  // ignores clicks can't stall the run. Returns the saved labels that couldn't be selected.
   async function applyMulti(select, wanted) {
     const panel = await openPanel(select);
-    const offered = new Set(options(panel).map(optionLabel));
-    for (let i = 0; i < 200; i++) {
-      const option = options(panel).find((o) => wanted.includes(optionLabel(o)) !== isSelected(o));
+    const differs = (o) => wanted.includes(optionLabel(o)) !== isSelected(o);
+    const clicked = new Set();
+    for (;;) {
+      const option = options(panel).find((o) => differs(o) && !clicked.has(optionLabel(o)));
       if (!option) break;
+      clicked.add(optionLabel(option));
       const was = isSelected(option);
       option.click();
       await waitFor(() => !option.isConnected || isSelected(option) !== was, 1000);
     }
+    const selected = new Set(options(panel).filter(isSelected).map(optionLabel));
     await closePanel(select);
-    return wanted.filter((label) => !offered.has(label));
+    return wanted.filter((label) => !selected.has(label));
   }
 
   async function applySort(select, wanted) {
@@ -122,7 +132,7 @@ const SslSavedFilter = (() => {
     const option = options(panel).find((o) => optionLabel(o) === wanted);
     // The single-select dropdown closes itself after a click.
     if (option && !isSelected(option)) option.click();
-    await waitFor(() => !findPanel(select), 1000);
+    await waitFor(() => !isOpen(select), 1000);
     await closePanel(select);
     return option ? [] : [wanted];
   }
@@ -133,17 +143,17 @@ const SslSavedFilter = (() => {
       const wanted = filter.selects[name];
       if (!wanted) continue;
       const select = findSelect(modal, name);
-      if (select) skipped.push(...(await applyMulti(select, wanted)));
+      if (select && !isDisabled(select)) skipped.push(...(await applyMulti(select, wanted)));
       else skipped.push(...wanted);
     }
     if (filter.sort) {
       const select = findSelect(modal, SORT);
-      if (select) skipped.push(...(await applySort(select, filter.sort)));
+      if (select && !isDisabled(select)) skipped.push(...(await applySort(select, filter.sort)));
       else skipped.push(filter.sort);
     }
-    const present = toggles(modal);
+    // Read the toggles again for each one: flipping a toggle can add or remove a conditional one.
     for (const [label, checked] of Object.entries(filter.toggles)) {
-      const toggle = present.find((t) => t.label === label);
+      const toggle = toggles(modal).find((t) => t.label === label);
       if (!toggle) {
         if (checked) skipped.push(label);
         continue;
@@ -158,8 +168,7 @@ const SslSavedFilter = (() => {
     if (notice) notice.textContent = text;
   }
 
-  async function run(action) {
-    const modal = findModal();
+  async function run(modal, action) {
     if (!modal || busy) return;
     busy = true;
     syncButtons();
@@ -198,7 +207,7 @@ const SslSavedFilter = (() => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      run(action);
+      run(btn.closest('ss-focus-room-filter-modal'), action);
     });
     return host;
   }
