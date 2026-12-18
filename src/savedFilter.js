@@ -163,28 +163,31 @@ const SslSavedFilter = (() => {
     return skipped;
   }
 
-  function notify(modal, text) {
-    const notice = modal.querySelector('.ssl-saved-filter-notice');
-    if (notice) notice.textContent = text;
-  }
 
-  async function run(modal, action) {
+  // Both buttons stay disabled, with a spinner in the clicked one, until the run is done. What
+  // couldn't be applied, or why a run failed, goes in the clicked button's tooltip.
+  async function run(modal, btn) {
     if (!modal || busy) return;
     busy = true;
     syncButtons();
+    const spinner = document.createElement('span');
+    spinner.className = 'ssl-spinner';
+    btn.prepend(spinner);
+    btn.removeAttribute('title');
+    const action = btn.dataset.action;
     try {
       if (action === 'save') {
         const filter = await read(modal);
         await chrome.storage.sync.set({ [STORAGE_KEY]: filter });
         saved = filter;
-        notify(modal, 'Filter saved.');
       } else {
         const skipped = await apply(modal, saved);
-        notify(modal, skipped.length ? `Saved filter applied. Not in this room: ${skipped.join(', ')}.` : 'Saved filter applied.');
+        if (skipped.length) btn.title = `Not in this room: ${skipped.join(', ')}`;
       }
     } catch (err) {
-      notify(modal, `Couldn't ${action === 'save' ? 'save' : 'apply'} the filter: ${err.message}.`);
+      btn.title = `Couldn't ${action} the filter: ${err.message}`;
     } finally {
+      spinner.remove();
       busy = false;
       syncButtons();
     }
@@ -213,7 +216,7 @@ const SslSavedFilter = (() => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      run(btn.closest('ss-focus-room-filter-modal'), action);
+      run(btn.closest('ss-focus-room-filter-modal'), btn);
     });
     return host;
   }
@@ -221,13 +224,7 @@ const SslSavedFilter = (() => {
   function makeSection(clear) {
     const section = document.createElement('div');
     section.className = 'ssl-saved-filter';
-    const buttons = document.createElement('div');
-    buttons.className = 'ssl-saved-filter-buttons';
-    buttons.append(makeButton(clear, 'Save filter', 'save'), makeButton(clear, 'Apply saved filter', 'apply'));
-    const notice = document.createElement('div');
-    notice.className = 'ssl-saved-filter-notice';
-    notice.setAttribute('role', 'status');
-    section.append(buttons, notice);
+    section.append(makeButton(clear, 'Save filter', 'save'), makeButton(clear, 'Apply saved filter', 'apply'));
     return section;
   }
 
