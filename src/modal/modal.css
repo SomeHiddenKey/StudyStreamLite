@@ -168,8 +168,12 @@
   padding: 0 4px;
 }
 
+/* Equal widths across the row, whatever the label. */
 #ssl-modal .ssl-actions .ssl-button {
+  flex: 1 1 0;
   padding: 4px 10px;
+  text-align: center;
+  white-space: nowrap;
   font-size: .85em;
   text-decoration: none;
 }
