@@ -50,6 +50,7 @@ While a button is working, it shows a spinner and both buttons are disabled. The
 ### 1.4.0
 
 - Added Save filter and Apply saved filter buttons to StudyStream's "Filtering and sorting" menu, to keep one room filter and restore it in a click
+- Profile "about me" texts now keep their line breaks
 
 ## Feature requests
 
