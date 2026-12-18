@@ -4,8 +4,8 @@
 const SSL_CONFIG = {
   // CSS that is always injected, regardless of toggles.
   alwaysCss: `
-    /* e.g. tone down a banner permanently */
-    /* .some-banner { opacity: .5 !important; } */
+    /* Keep the line breaks of a profile's "about me" text instead of running it together. */
+    .user-bio > div { white-space: pre-line !important; }
   `,
 
   // One switch per entry in the popup. `default` is the state before you ever touch it.
