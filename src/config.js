@@ -153,9 +153,5 @@ const SSL_CONFIG = {
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>`,
-    // Markup of the button, inserted as-is (no wrapper) so the site's own styles apply.
-    // Angular scopes component CSS via the _ngcontent-* attribute; copy it from a sibling
-    // button. Its suffix can change when the site deploys a new version.
-    html: `<button _ngcontent-ng-c3594284540="" mattooltip="StudyStream Lite" mattooltipshowdelay="300" class="mat-mdc-tooltip-trigger top-menu-item top-menu-button" aria-describedby="cdk-describedby-message-ng-1-13" cdk-describedby-host="ng-1"></button>`,
   },
 };
