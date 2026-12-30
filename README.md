@@ -57,6 +57,11 @@ While a button is working, it shows a spinner and both buttons are disabled. The
 - Added "Select all", "Unselect all" and "Credits" buttons under "Other"
 - Added a festive Candy Cane theme
 
+### 1.5.0
+
+- Added switches to hide the Radio tile, the Radio interface, Gold features, the Pomodoro timer and Focus+
+- Toggle groups can now be collapsed, and remember whether they're open
+
 ## Feature requests
 
 Missing something? DM me on study stream with your idea, or open a pull request if you'd like to add it yourself!

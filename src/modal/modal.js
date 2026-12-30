@@ -2,14 +2,18 @@
 const SslModal = (() => {
   const modal = document.createElement('div');
   modal.id = 'ssl-modal';
+  // The titles of the collapsed sections, in chrome.storage.local: how the dialog looks is a
+  // per-device preference, unlike the toggles themselves.
+  const COLLAPSED_KEY = 'collapsedSections';
   let settingsPane, editor, changelog;
 
   const loaded = Promise.all([
     fetch(chrome.runtime.getURL('src/modal/modal.html')).then((res) => res.text()),
     SslChangelog.versions(),
-  ]).then(([html, versions]) => build(html, versions));
+    chrome.storage.local.get(COLLAPSED_KEY),
+  ]).then(([html, versions, stored]) => build(html, versions, stored[COLLAPSED_KEY] || []));
 
-  function build(html, versions) {
+  function build(html, versions, collapsed) {
     const tpl = document.createElement('template');
     tpl.innerHTML = html;
     const sectionTpl = tpl.content.querySelector('.ssl-section-template');
@@ -34,7 +38,9 @@ const SslModal = (() => {
     const content = tpl.content.querySelector('mat-dialog-content');
     for (const [title, items] of Object.entries(SSL_CONFIG.toggles)) {
       const section = sectionTpl.content.firstElementChild.cloneNode(true);
+      section.open = !collapsed.includes(title);
       section.querySelector('h4').textContent = title;
+      section.addEventListener('toggle', () => saveCollapsed(title, !section.open));
       for (const t of items) {
         const row = toggleTpl.content.firstElementChild.cloneNode(true);
         row.querySelector('span').textContent = t.label;
@@ -43,7 +49,7 @@ const SslModal = (() => {
       }
       content.append(section);
     }
-    content.lastElementChild.append(actionsTpl.content.firstElementChild.cloneNode(true));
+    content.append(actionsTpl.content.firstElementChild.cloneNode(true));
 
     buildPicker(tpl.content.querySelector('.ssl-theme'));
     settingsPane = tpl.content.querySelector('.ssl-pane');
@@ -58,6 +64,14 @@ const SslModal = (() => {
     modal.append(tpl.content);
     settingsPane.querySelector('.close-modal').addEventListener('click', close);
     syncSwitches();
+  }
+
+  // Changes only this section's entry, so a tab opened earlier doesn't undo another tab's choices.
+  async function saveCollapsed(title, isCollapsed) {
+    const collapsed = (await chrome.storage.local.get(COLLAPSED_KEY))[COLLAPSED_KEY] || [];
+    if (collapsed.includes(title) === isCollapsed) return;
+    const next = isCollapsed ? [...collapsed, title] : collapsed.filter((t) => t !== title);
+    chrome.storage.local.set({ [COLLAPSED_KEY]: next });
   }
 
   // 'catppuccin-mocha' -> 'Catppuccin Mocha'; '' is the site's own look.
@@ -302,7 +316,15 @@ const SslModal = (() => {
 
   function syncSwitches() {
     for (const input of modal.querySelectorAll('input[data-id]')) input.checked = SslToggles.get(input.dataset.id);
+    syncCounts();
     syncPicker();
+  }
+
+  function syncCounts() {
+    for (const section of modal.querySelectorAll('.ssl-section')) {
+      const inputs = [...section.querySelectorAll('input[data-id]')];
+      section.querySelector('.ssl-count').textContent = `${inputs.filter((i) => i.checked).length}/${inputs.length}`;
+    }
   }
 
   async function open() {
@@ -319,7 +341,9 @@ const SslModal = (() => {
   }
 
   modal.addEventListener('change', (e) => {
-    if (e.target.dataset.id) SslToggles.set(e.target.dataset.id, e.target.checked);
+    if (!e.target.dataset.id) return;
+    SslToggles.set(e.target.dataset.id, e.target.checked);
+    syncCounts();
   });
   modal.addEventListener('click', (e) => {
     if (e.target === modal) close();

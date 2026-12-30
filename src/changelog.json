@@ -1,4 +1,12 @@
 {
+  "1.5.0": {
+    "text": "",
+    "features": [
+      "New switches to hide the Radio tile, the Radio interface, Gold features, the Pomodoro timer and Focus+.",
+      "Toggle groups can be collapsed, and remember whether they're open."
+    ],
+    "fixes": []
+  },
   "1.4.0": {
     "text": "Happy holidays! 🎄 I know many are busy between exams, the last meetings at work and getting gifts for Christmas. I see you all working so hard, keep up the amazing work! In return, I added a few new features, a festive theme \"Candy Cane\" and some quality-of-life improvements.",
     "features": [

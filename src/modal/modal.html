@@ -89,12 +89,13 @@
   </div>
 </div>
 
-<!-- One per section in the config's `toggles`. -->
+<!-- One per section in the config's `toggles`, collapsible from its header. The count shows how many
+     of its switches are on. -->
 <template class="ssl-section-template">
-  <div class="ssl-section"><h4></h4></div>
+  <details class="ssl-section" open><summary><h4></h4><span class="ssl-count"></span></summary></details>
 </template>
 
-<!-- Under the toggles of the last section ("Other"). -->
+<!-- Under all sections, so collapsing the last one doesn't hide them. -->
 <template class="ssl-actions-template">
   <div class="ssl-actions">
     <button type="button" class="ssl-button ssl-select-all">Select all</button>

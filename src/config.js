@@ -30,6 +30,12 @@ const SSL_CONFIG = {
         css: `ss-focus-room-tile .focus-plus { display: none !important; }`,
       },
       {
+        id: 'hideRadio',
+        label: 'Hide Radio Tile',
+        default: false,
+        css: `ss-radio-tile-badge { display: none !important; }`,
+      },
+      {
         id: 'hideSpotify',
         label: 'Hide Spotify Tile',
         default: false,
@@ -130,6 +136,30 @@ const SSL_CONFIG = {
         label: 'Hide homescreen surveys',
         default: false,
         css: `ss-superhuman { display: none !important; }`,
+      },
+      {
+        id: 'hideRadioInterface',
+        label: 'Hide Radio Interface',
+        default: false,
+        css: `ss-radio-pill-button { display: none !important; }`,
+      },
+      {
+        id: 'hideGoldButtons',
+        label: 'Hide Gold Features',
+        default: false,
+        css: `ss-timelapse-button { display: none !important; } .lock-in-entry { display: none !important; } .who-viewed { display: none !important; }`,
+      },
+      {
+        id: 'hidePomodoro',
+        label: 'Hide Pomodoro',
+        default: false,
+        css: `.timer-pill { display: none !important; }`,
+      },
+      {
+        id: 'hideFocusPlus',
+        label: 'Hide Focus+',
+        default: false,
+        css: `.start-working { display: none !important; }`,
       },
     ]
   },
